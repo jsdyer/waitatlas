@@ -10,13 +10,14 @@
     "British Columbia",
     "Nova Scotia"
   ],
-  "icon": "hourglass",
+  "icon": "activity",
   "url": "/waitatlas/",
   "source": "https://github.com/jsdyer/waitatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
+    "cadence": "Monthly source checks; source reporting periods vary",
     "detail": "Open provincial surgical-wait aggregates from BC and Nova Scotia, with reporting periods and definitions; historical measures, not patient estimates."
   }
 }
