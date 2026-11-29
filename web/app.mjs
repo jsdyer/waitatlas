@@ -1,40 +1,13 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
-}
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+import {measure,shown,selection,csv} from './model.mjs';
+const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+let index,config,rows=[],token=0;const cache=new Map();
+function options(id,values,preferred){$(id).replaceChildren(...values.map(([value,label])=>{const o=el('option',label);o.value=value;return o;}));if(values.some(v=>v[0]===preferred))$(id).value=preferred;}
+function facilities(preferred){const region=$('region').value;options('facility',[...new Set(rows.filter(r=>r.region===region).map(r=>r.facility))].sort((a,b)=>{const whole=['All Facilities','Provincial'];return Number(whole.includes(b))-Number(whole.includes(a))||a.localeCompare(b)}).map(f=>[f,f]),preferred);}
+function procedures(preferred){const list=index.procedures.filter(p=>p.province===$('province').value);options('procedure',list.map(p=>[p.file,p.procedure]),list.find(p=>p.procedure===preferred)?.file);}
+async function load(params={}){const generation=++token;$('message').textContent='Loading the published procedure history…';try{const file=$('procedure').value;if(!cache.has(file)){const response=await fetch('./data/procedures/'+file+'.json');if(!response.ok)throw Error('The procedure file could not load.');cache.set(file,await response.json());}if(generation!==token)return;rows=cache.get(file);options('region',[...new Set(rows.map(r=>r.region))].sort((a,b)=>Number(['All Health Authorities','Total'].includes(b))-Number(['All Health Authorities','Total'].includes(a))||a.localeCompare(b)).map(v=>[v,v]),params.region);facilities(params.facility);const periods=[...new Map(rows.map(r=>[r.period,r.order])).entries()].sort((a,b)=>b[1]-a[1]);options('period',periods.map(([p])=>[p,p]),params.period);$('kind').disabled=$('province').value==='BC';if($('kind').disabled)$('kind').value='surgery';else if(params.kind==='consult')$('kind').value='consult';render();}catch(e){$('message').textContent=e.message+' Previous results remain below.';}}
+function render(){const facility=$('facility').value,region=$('region').value,period=$('period').value,kind=$('kind').value;const current=selection(rows,{facility,region,period});$('summary').replaceChildren();for(const row of current){const m=measure(row,kind),card=el('article');card.className='record';card.append(el('h2',row.facility),el('p',row.region+' · '+row.period+' · '+(kind==='consult'?'Referral to surgical consult':'Decision/booking to surgery')),el('p','50% served within: '+shown(m.median,row.unit)),el('p','90% served within: '+shown(m.p90,row.unit)));if(row.completed!==null)card.append(el('p','Completed cases in period: '+row.completed.toLocaleString()));if(row.waiting!==null)card.append(el('p','Cases waiting at period end: '+row.waiting.toLocaleString()));$('summary').append(card);}if(!current.length)$('summary').append(el('p','No row for this facility and reporting period. Missing data is not a zero wait.'));
+const trend=selection(rows,{facility,region}).sort((a,b)=>a.order-b.order);$('history').replaceChildren();const table=el('table'),head=table.createTHead().insertRow();for(const label of ['Source period','Region','Median (50%)','90th percentile'])head.append(el('th',label));const body=table.createTBody();for(const row of trend){const m=measure(row,kind),tr=body.insertRow();for(const value of [row.period,row.region,shown(m.median,row.unit),shown(m.p90,row.unit)])tr.append(el('td',value));}$('history').append(table);
+$('chart').replaceChildren();const chartRows=trend.slice(-16);const max=Math.max(1,...chartRows.map(r=>measure(r,kind).p90||measure(r,kind).median||0));for(const row of chartRows){const m=measure(row,kind),line=el('div');line.className='chart-row';line.append(el('span',row.period));const bars=el('div');bars.className='bars';for(const [key,label]of [['p90','90%'],['median','50%']]){const bar=el('div',label+': '+shown(m[key],row.unit));bar.className=key;if(m[key]!==null&&m[key]!==undefined)bar.style.width=Math.max(2,m[key]/max*100)+'%';else bar.classList.add('missing');bars.append(bar);}line.append(bars);$('chart').append(line);}
+const source=index.sources.find(s=>s.id===(current[0]?.source_id||trend.at(-1)?.source_id));$('definition').textContent=source?.definition||'';$('message').textContent=rows[0].procedure+' · '+trend.length+' published period rows for this facility. Source periods and measures differ between provinces; this tool does not rank provinces or estimate your wait.';$('source-date').textContent=(source?.title||'')+' · Source updated '+(source?.resource_updated||'not supplied')+' · Retrieved '+(source?.retrieved_at||'');
+const u=new URL(location.href);u.search='';for(const [k,v]of Object.entries({province:$('province').value,procedure:rows[0].procedure,facility,region,period,kind}))u.searchParams.set(k,v);window.history.replaceState(null,'',u);}
+try{[index,config]=await Promise.all([fetch('./data/index.json').then(r=>r.json()),fetch('./config.json').then(r=>r.json())]);const u=new URL(location.href),params=Object.fromEntries(u.searchParams);options('province',[['BC','British Columbia'],['NS','Nova Scotia']],params.province||config.default_province);procedures(params.procedure||config.default_procedure);await load(params);$('province').onchange=()=>{procedures($('procedure').selectedOptions[0]?.textContent);load()};$('procedure').onchange=()=>load();$('region').onchange=()=>{facilities();render()};for(const id of ['facility','period','kind'])$(id).onchange=render;$('export').onclick=()=>{const data=selection(rows,{facility:$('facility').value,region:$('region').value}),url=URL.createObjectURL(new Blob(['\ufeff'+csv(data,$('kind').value)],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='waitatlas-published-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share-status').textContent='Link copied.'}catch{$('share-status').textContent='Copy the address bar to share these selections.'}};}catch(e){$('message').textContent='The captured data could not load. The static procedure guides and official sources remain available below.';}

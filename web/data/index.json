@@ -1,0 +1,1553 @@
+{
+  "schema": 1,
+  "checked_at": "2026-11-29T16:39:57.994468+00:00",
+  "record_count": 210170,
+  "procedure_count": 215,
+  "sources": [
+    {
+      "id": "bc-historical",
+      "title": "2009_2026 Quarterly Surgical Wait Times",
+      "url": "https://catalogue.data.gov.bc.ca/dataset/7c1bf2a8-96bb-4ad5-888d-a90672eb306e/resource/f294562c-a6fd-4d7f-8f99-c51c91891c67/download/___",
+      "page": "https://catalogue.data.gov.bc.ca/dataset/bc-surgical-wait-times",
+      "resource_updated": "2025-11-05T20:44:40.319289",
+      "retrieved_at": "2026-11-29T16:39:57.994468+00:00",
+      "sha256": "077444690d6e8489eec2ba8d468fea72777eaf01c36cc51bbb78afcc44784a19",
+      "licence": "Open Government Licence – British Columbia",
+      "rows": 202953,
+      "definition": "Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April."
+    },
+    {
+      "id": "bc-interim",
+      "title": "2026_2027 Quarterly Surgical Wait Times - Q1 Interim",
+      "url": "https://catalogue.data.gov.bc.ca/dataset/7c1bf2a8-96bb-4ad5-888d-a90672eb306e/resource/0c430fa8-043c-48d8-8e61-ecdab63b9ef3/download/2026_2027-quarterly-surgical_wait_times-q1-interim.xlsx",
+      "page": "https://catalogue.data.gov.bc.ca/dataset/bc-surgical-wait-times",
+      "resource_updated": "2026-08-12T16:20:12.694439",
+      "retrieved_at": "2026-11-29T16:39:57.994468+00:00",
+      "sha256": "5d801d6aabe8a2709c2d9fa2a9cc5f8d60516b9d5b698e024f773017684d04ce",
+      "licence": "Open Government Licence – British Columbia",
+      "rows": 3203,
+      "definition": "Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April."
+    },
+    {
+      "id": "ns",
+      "title": "Nova Scotia Surgical Wait Times",
+      "url": "https://data.novascotia.ca/api/views/wu5w-qxki/rows.csv?accessType=DOWNLOAD",
+      "page": "https://data.novascotia.ca/Health-and-Wellness/Surgical-Wait-Times/wu5w-qxki",
+      "resource_updated": "2025-08-05T13:50:25+00:00",
+      "retrieved_at": "2026-11-29T16:39:57.994468+00:00",
+      "sha256": "82d02473e5aa4d795ca643b8e3e7abcdfde7558ebc0609800ac426720c785dd9",
+      "licence": "Open Government Licence – Nova Scotia",
+      "rows": 4014,
+      "coverage": "Q4 2022 to Q2 2025",
+      "excluded_rolling_or_provider_rows": 2561,
+      "definition": "Days from decision to surgery, excluding emergencies and patient-unavailable days. Consult waits are a separate referral-to-consult measure for patients who needed surgery. Rolling/provider rows are excluded from this dated facility trend explorer."
+    }
+  ],
+  "procedures": [
+    {
+      "province": "BC",
+      "procedure": "Abdominoplasty",
+      "file": "b5c54282072fc74be616",
+      "rows": 1759,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "All Other Procedures",
+      "file": "2cbc2aedfb83c09edd9f",
+      "rows": 3751,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "All Procedures",
+      "file": "d0b0d8869e86a420f07b",
+      "rows": 4286,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Aortic Aneurysm Repair",
+      "file": "a9a2bc75ce7c98308b57",
+      "rows": 999,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Appendectomy",
+      "file": "8d11ef26a8150fbc85a1",
+      "rows": 2413,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Bariatric Surgery",
+      "file": "8cff8065514be3022d25",
+      "rows": 730,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Biopsy in OR",
+      "file": "ebf4db716872fc3af4ca",
+      "rows": 3631,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Bladder Surgery",
+      "file": "1ea2a7fb4499e647e561",
+      "rows": 3183,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Bowel Resection",
+      "file": "75a76d0c6dc8c0c9eead",
+      "rows": 2982,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Breast Biopsy",
+      "file": "eb12b7fb349387e38a36",
+      "rows": 2946,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Breast Reconstruction",
+      "file": "493abe7cbaab14c15ad3",
+      "rows": 2260,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Breast Reduction",
+      "file": "bda5f7e5be8e11d7e3d5",
+      "rows": 2243,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "CSF Drainage",
+      "file": "9d5f86bc5418b82d1487",
+      "rows": 730,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Cataract Surgery",
+      "file": "b1d9de5b4f407ed0ce9f",
+      "rows": 2319,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Cholecystectomy",
+      "file": "31bfa946a6c254d05b2f",
+      "rows": 3467,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Colostomy/Ileostomy",
+      "file": "5d7feb7510560d7e4095",
+      "rows": 2796,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Cone Biopsy",
+      "file": "e3e1706cef3e5ca7b9a7",
+      "rows": 2221,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Cranial Surgery",
+      "file": "e17155525157870bc3c9",
+      "rows": 893,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Cyst/Ganglion Removal",
+      "file": "d95862241a4e0be58ceb",
+      "rows": 3653,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "D&C and Related Surgery",
+      "file": "82f3e69da78a14eccffa",
+      "rows": 3393,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Dental Surgery",
+      "file": "50e13ab583ad4df8759e",
+      "rows": 3555,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Endarterectomy",
+      "file": "3d8eafb1654adc8b9f52",
+      "rows": 1015,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Esophagectomy",
+      "file": "ebcceb4d42babcc32295",
+      "rows": 1004,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Examination Under Anaesthetic",
+      "file": "a1e71709b8ee7d9b6d1b",
+      "rows": 3217,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Excision Gynecomastia",
+      "file": "3b73b77d9d55ac2963a3",
+      "rows": 2059,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Excision Lesion/Tumour",
+      "file": "451b9721b9371ebbae77",
+      "rows": 3585,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Facial Bone Reconstruction",
+      "file": "b820b5ed0cd68727ec74",
+      "rows": 1782,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Fallopian Tube/Ovarian Surgery",
+      "file": "04e2c64a866942f67e91",
+      "rows": 3545,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Fistula Repair - Non Vascular",
+      "file": "e5dbcf3ee0f37778543d",
+      "rows": 1845,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Foot/Ankle Surgery",
+      "file": "722e81527d1391ecb2b2",
+      "rows": 2571,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Foreign Body Removal Surgery",
+      "file": "9859e0cf718202c04ee8",
+      "rows": 2648,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Fracture Repair",
+      "file": "1f08c42527e54df220af",
+      "rows": 2875,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Free Flap Graft",
+      "file": "e4ec2e42c56f47906d4e",
+      "rows": 1458,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Gastrostomy/Jejunostomy",
+      "file": "e13febe17b65a9d94247",
+      "rows": 987,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Hand/Wrist Surgery",
+      "file": "bcb5fb3d81c62c721c91",
+      "rows": 3593,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Hernia Repair - Abdominal",
+      "file": "60145492caeab6e13816",
+      "rows": 3871,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Hernia Repair - Chest Wall",
+      "file": "31f15fb9953fab94f6b0",
+      "rows": 27,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Hernia Repair - Hiatal",
+      "file": "8c90c929d0e8ffce7f50",
+      "rows": 1713,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Hip Replacement",
+      "file": "30286f8102508d8962c9",
+      "rows": 2372,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Kidney/Bladder Stone Removal",
+      "file": "6305ecc9e74a0ef18153",
+      "rows": 2420,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Knee - ACL Repair",
+      "file": "2b04256769aa7e21067d",
+      "rows": 2926,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Knee - Meniscectomy",
+      "file": "d9b73a6dd02cf01aba54",
+      "rows": 2705,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Knee Arthroscopy",
+      "file": "48d64af7875e9677654f",
+      "rows": 3180,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Knee Replacement",
+      "file": "5ad98bf30705d67447e8",
+      "rows": 2410,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Laparoscopy",
+      "file": "4fa89a4a5747ee9178a3",
+      "rows": 3232,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Laparotomy",
+      "file": "9631268340e21288ed70",
+      "rows": 2254,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Lens & Vitreous (non-cataract) Surgery",
+      "file": "6f008838dd66873aa2f6",
+      "rows": 1136,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Ligament Surgery",
+      "file": "42b36887f2dde5464d92",
+      "rows": 2062,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Lipectomy",
+      "file": "02df3601ea31b84fc9f6",
+      "rows": 1540,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Lung Surgery",
+      "file": "33e5a3fd6ddb43f13d6b",
+      "rows": 681,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Male Reproductive Surgery",
+      "file": "0915afeea3dfb53bcf41",
+      "rows": 3484,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Mastectomy",
+      "file": "f10bf926ec6bd74684e9",
+      "rows": 3284,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Mastoidectomy",
+      "file": "37b2869b3b1fcedbc532",
+      "rows": 1683,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Myringotomy",
+      "file": "fc9c0f20ccaf1be4ae24",
+      "rows": 2539,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Nasal Surgery",
+      "file": "0e313a6fc3542cd6c905",
+      "rows": 2958,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Nerve Surgery",
+      "file": "43fd844c9243a6096339",
+      "rows": 2948,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Oral Cavity & Pharynx Surgery",
+      "file": "882af6bd4080cac4df6a",
+      "rows": 1914,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Other Ear Surgery",
+      "file": "0dfbfbe546ac196e2968",
+      "rows": 1872,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Other Eye Surgery",
+      "file": "8b350490f2fe98acabe4",
+      "rows": 2830,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Other Joint Reconstruction",
+      "file": "e32bebddc5d559cfd9b9",
+      "rows": 3196,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Other Orthopaedic Surgery",
+      "file": "390ad5dcd532585fb988",
+      "rows": 3708,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Other Urology Surgery",
+      "file": "56d645bad93e190ec06d",
+      "rows": 3263,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Parotidectomy",
+      "file": "6cd5e74c25f3df3d5831",
+      "rows": 1999,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Prostate Surgery",
+      "file": "2e52c4c4b8bff7c408a3",
+      "rows": 2595,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Rectal Surgery",
+      "file": "82d774f54bc3bcc7519d",
+      "rows": 3464,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Rib Resection",
+      "file": "1eb812073b0381254618",
+      "rows": 615,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Scope of Chest",
+      "file": "728c68db82c85d044c88",
+      "rows": 742,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Shoulder Surgery",
+      "file": "367ba506cc8237e4bd1e",
+      "rows": 2730,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Shunt Insertion/Removal",
+      "file": "e05d7116782e03028446",
+      "rows": 595,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Sinus Surgery",
+      "file": "1474cb2c9045426a40b5",
+      "rows": 2308,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Skin Surgery",
+      "file": "402a7bb422fbfa3da463",
+      "rows": 2680,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Skin Tumour Removal",
+      "file": "4bf5a3e29011f738bddf",
+      "rows": 3991,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Sphincterotomy",
+      "file": "c29b6532035503b936ac",
+      "rows": 1955,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Spinal/Back Surgery",
+      "file": "c7c10f3d157462b68909",
+      "rows": 1625,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Tendon Surgery",
+      "file": "93b1b398c359b7ef40ef",
+      "rows": 2980,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Thoracotomy",
+      "file": "723c119a4dbedcf4d925",
+      "rows": 737,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Thyroidectomy",
+      "file": "5122d97bb8870e5a97f5",
+      "rows": 2448,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Tonsillectomy/Adenoidectomy",
+      "file": "1972e27e0748104461a2",
+      "rows": 3068,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Tympanoplasty",
+      "file": "c6bcf34dba72e0d5ea0d",
+      "rows": 2213,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Uterine Surgery",
+      "file": "9eb641854b98fd5f6768",
+      "rows": 3661,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Vaginal Repair",
+      "file": "56ef05dd650418a7becd",
+      "rows": 3330,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Varicose Veins Ligation/Stripping",
+      "file": "c122d1cafcf9328dfd1c",
+      "rows": 2643,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Vascular Bypass Graft - Non Cardiac",
+      "file": "a27017abd9d41e16a074",
+      "rows": 1042,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Vascular Surgery - Other",
+      "file": "ecaa1dfe0eb322b306ed",
+      "rows": 2748,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "BC",
+      "procedure": "Wound/Laceration Care",
+      "file": "0619efb2dec61df49e2a",
+      "rows": 3385,
+      "latest_period": "2026/27 Q1"
+    },
+    {
+      "province": "NS",
+      "procedure": "AV Fistula Creation/Closure",
+      "file": "12377e0dbf5565d32beb",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Aesthetic Surgery",
+      "file": "a71c6b2b6da72fb878dd",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Amputations",
+      "file": "1c5b91825b451e7cd336",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Aneurysm Repair",
+      "file": "597594374efb2442aa43",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Back Surgery  (Adult)",
+      "file": "c6a257dbb09ca3fbea63",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Back Surgery  (Pediatric)",
+      "file": "7c2b8e13e6855efde651",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bariatric Surgery (for Weight Loss)",
+      "file": "8c013801ffeb6b0c2abb",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bladder Cancer Surgery",
+      "file": "047f71ee375abe936d7b",
+      "rows": 80,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bladder Surgery",
+      "file": "51887f7e7c730f8d9800",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bone / Cartilage Graft",
+      "file": "887d34bc26d796af49e1",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bowel Resection",
+      "file": "3769167dc38b6de56da6",
+      "rows": 70,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bowel Resection - Laparoscopic",
+      "file": "772f0840e019f3e92fc0",
+      "rows": 44,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Bowel Resection - Open",
+      "file": "9aeb65adc3fcd8b35261",
+      "rows": 35,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Brain Surgery  (Adult)",
+      "file": "3cee476fd0f8752e5565",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Brain Surgery  (Pediatric)",
+      "file": "1215f7fa6f51d435e85e",
+      "rows": 16,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Breast Cancer Surgery",
+      "file": "a0360451fa926de04827",
+      "rows": 81,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Breast Reconstruction",
+      "file": "eccdb78204798ab8b775",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Breast Reduction Surgery",
+      "file": "e9b09b3a8b585e9dc64c",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cardiac Valve Replacement",
+      "file": "a06a4907d11da91498c3",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cardiovascular Surgery",
+      "file": "b44115368ee2215ba4c3",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cardioversion",
+      "file": "3671b00995cab377d78c",
+      "rows": 8,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Carotid Endarterectomy",
+      "file": "7f7e6cd822249350cadf",
+      "rows": 8,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Carpal Tunnel Surgery",
+      "file": "f03de72c280b1f7d89ac",
+      "rows": 63,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cataract Surgery",
+      "file": "0320023628e7c31c686d",
+      "rows": 81,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cervical Spine (Neck) Surgery",
+      "file": "40e54cb1784a92ae33ed",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Colorectal Cancer Surgery",
+      "file": "c0e22df62af8439b4a90",
+      "rows": 54,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cornea and External Disease",
+      "file": "59f924a66ccef95a6200",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Coronary Artery Bypass Graft",
+      "file": "34fc66e173947d7f4a83",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Craniotomy or Craniectomy",
+      "file": "bfdcd73973670e6dc802",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Cystoscopy",
+      "file": "3bf52653cdc6cd535db6",
+      "rows": 90,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Dental Extractions and Restorations  (Adult)",
+      "file": "a8f01cf34fd881142a8e",
+      "rows": 45,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Dental Extractions and Restorations  (Pediatric)",
+      "file": "f3b39865011a7a8f8629",
+      "rows": 62,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Ear Tubes  (Adult)",
+      "file": "1518b6fc1bcf93b97803",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Ear Tubes  (Pediatric)",
+      "file": "51508325d6c1b6c1d428",
+      "rows": 45,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Endarterectomy",
+      "file": "ab842b7398c6bebe2505",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Endometrial Ablation",
+      "file": "81986e48fac40876732c",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Esophagectomy / Esophageal Surgery",
+      "file": "5444db093db5addb3a96",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Esophagoscopy",
+      "file": "3771ab42e17ab92aa799",
+      "rows": 8,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Female Incontinence Surgery",
+      "file": "b25f74b4954a5300c2f6",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Foot - Arthrodesis",
+      "file": "2b0427326a590fce6faa",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Foot - Bunionectomy",
+      "file": "1dbccc6170f7d839031d",
+      "rows": 8,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Functional Endoscopic Sinus Surgery (FESS)",
+      "file": "79faa97937c494856aea",
+      "rows": 44,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Gallbladder Surgery",
+      "file": "3ed160b72c53637494af",
+      "rows": 116,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Gastric Surgery",
+      "file": "7e37bfa3aeee56492352",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Gastric Surgery - Laparoscopic",
+      "file": "539232af23967c96583e",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Gastrointestinal Tract Surgery",
+      "file": "380aead82b99a7ba7e41",
+      "rows": 90,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Gastrointestinal Tract Surgery - Laparoscopic",
+      "file": "da808392dec58480be47",
+      "rows": 61,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Glaucoma (Eye Pressure Lowering Surgery)",
+      "file": "1f9ad08e922fee39afeb",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hand / Upper Extremity",
+      "file": "617f71ed15470f96a07f",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Head and Neck Surgery",
+      "file": "6926d0dab34dff2c8eed",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hemorrhoidectomy",
+      "file": "828e4b82a06d38567b10",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair  (Adult)",
+      "file": "9cdfdab6a5c84da4e3da",
+      "rows": 125,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair  (Pediatric)",
+      "file": "1d2767bba8835f05aff3",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Incisional",
+      "file": "e43438644b71332e4e8d",
+      "rows": 35,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Inguinal/Femoral",
+      "file": "22b2667b6a53c42887b7",
+      "rows": 116,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Laparoscopic Incisional",
+      "file": "d3afd39166a20a89bc63",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Laparoscopic Inguinal Femoral",
+      "file": "0390fb341d6a0c3aa00f",
+      "rows": 35,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Laparoscopic Umbilical",
+      "file": "15e1e47d7608ec8e1454",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Umbilical",
+      "file": "9841d336e8189e679672",
+      "rows": 62,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hernia Repair - Ventral",
+      "file": "1d89a3233c492ed06959",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hip Arthroscopy",
+      "file": "7afefe18c389283eb672",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hip Replacement",
+      "file": "b2b7fea2a45debd1c1e0",
+      "rows": 54,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hip Replacement Revision",
+      "file": "30b1fd07be7753871a4d",
+      "rows": 17,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hysterectomy  (Cancer Not Suspected)",
+      "file": "90f52faf4bb2b5731347",
+      "rows": 99,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hysterectomy  (Cancer Suspected or Proven)",
+      "file": "59ad05550a084bcd403e",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Hysteroscopy",
+      "file": "e51fa11c2072cd225f58",
+      "rows": 90,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Insertion Vascular Access Catheter",
+      "file": "ca295a438d1ef6875143",
+      "rows": 26,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Kidney / Upper Urinary Tract",
+      "file": "6cd2920a2ca44cf6f080",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Kidney Removal",
+      "file": "133c52492ba07da663f2",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Kidney Stone Surgery",
+      "file": "406797f8e036940a9f3f",
+      "rows": 54,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Knee Replacement",
+      "file": "228fa0b8a808fc08a8f9",
+      "rows": 54,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Knee Replacement - Partial",
+      "file": "22ec0a4b063dc41582fc",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Knee Replacement Revision",
+      "file": "2718a330d50e69fc6717",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Knee Scope",
+      "file": "34b4e29006c23c9e4227",
+      "rows": 72,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Knee Scope with ACL Repair",
+      "file": "0f293d339531f3882fcf",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Lacrimal Duct Probing",
+      "file": "7954d35a6214535b06ec",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Laryngology and Vocal Cord Surgery",
+      "file": "f16daa4e93184deaad25",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Liver Surgery",
+      "file": "645adabaef3f6b352030",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Lung Cancer Surgery",
+      "file": "946a613d46a822c86657",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Lung Surgery",
+      "file": "5dd86702b61ed9555133",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Lymph Node Biopsy",
+      "file": "cca425cb79b8ac89acc2",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Male Circumcision  (Adult)",
+      "file": "b41859ac8d5a7aff6bad",
+      "rows": 43,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Male Circumcision  (Pediatric)",
+      "file": "42f05ae0a550d251453f",
+      "rows": 17,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Male Reproductive System Surgery",
+      "file": "1f8296a63bd308406055",
+      "rows": 71,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Manipulation of Extremity",
+      "file": "075f40efb4ca47a42527",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Maxillofacial Deformity Surgery",
+      "file": "71fdf9da8798a4299061",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Melanoma Excision",
+      "file": "d1aad5879ae52984575b",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Nerve Surgery",
+      "file": "219638c8e3f781d53b05",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Nerve or Brain Stimulation",
+      "file": "d091107d6b203cc86866",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Nissen Fundoplication - Laparoscopic",
+      "file": "364036802cf61f6ea652",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Nose Surgery - Reconstructive or Aesthetic",
+      "file": "2c0ba126c376339a3989",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Oculo Plastic Surgery",
+      "file": "03aa247377069dbe0299",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Orthopaedic Trauma",
+      "file": "31db9ae54c36959f9b8b",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Osteotomy",
+      "file": "e69ed33a24e7aaab358c",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Pacemaker Insertion",
+      "file": "3e58bc2388d0bac3750f",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Palmar Fascia Excision for Dupuytren's Disease",
+      "file": "22e89e5bdeda32667d9d",
+      "rows": 35,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Pancreas Surgery",
+      "file": "6c7b9a9e840435f799bf",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Pelvic Floor Repair",
+      "file": "26ba2ee9c5e2d4161f23",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Peritoneal Lavage or Catherization",
+      "file": "dfeb2e17d8aa76881ba8",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Pilonidal Cyst Surgery",
+      "file": "b458d82cefb208605a13",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Prostate Cancer Surgery",
+      "file": "5b90f3fe30fb3623eb45",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Prostate Surgery",
+      "file": "f83e5f16d3df3b035f76",
+      "rows": 72,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Prostate Surgery - Laparoscopic",
+      "file": "2176ce581aa78f0098ca",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Prostatectomy",
+      "file": "eba3b3c34aad32ba9900",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Removal of Ovaries and/or Fallopian Tubes  (Cancer Not Suspected)",
+      "file": "7f0531329a075ace91e8",
+      "rows": 44,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Removal of Ovaries and/or Fallopian Tubes  (Cancer Suspected or Proven)",
+      "file": "8af6847a758a63150ddb",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Sacral Nerve Stimulation",
+      "file": "e3517219ee9550db819a",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Salivary Gland Surgery",
+      "file": "ee0955923e0858e20778",
+      "rows": 8,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Septoplasty",
+      "file": "ccdd55d48851e0803b9e",
+      "rows": 62,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Shoulder Arthroplasty",
+      "file": "d2bd56d135d95b9413a7",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Shoulder Arthroscopy",
+      "file": "70aff772b8eef1189474",
+      "rows": 72,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Shoulder Surgery",
+      "file": "49006c7473e55d6f6d4d",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Sinus Surgery",
+      "file": "56843b960ea075927b44",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Spinal Cord Stimulation Surgery",
+      "file": "0b9354c6285650832784",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Strabismus Surgery  (Adult)",
+      "file": "ab278851b04b45aeceb0",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Strabismus Surgery  (Pediatric)",
+      "file": "881fad5e2efe285075d7",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Surgery for Hearing or Balance Problems of the Ear",
+      "file": "17d064322ebe53de7fd9",
+      "rows": 63,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Tear Duct Surgery",
+      "file": "566f249291e3c07b3e0c",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Temperomandibular Joint Surgery (TMJ)",
+      "file": "c8eb76be3ed37e3a67bd",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Tendon / Ligament Repair",
+      "file": "01bb9feb4c06449322e3",
+      "rows": 27,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Thoroscopy / Pleuroscopy",
+      "file": "248719eeb52900cba81d",
+      "rows": 8,
+      "latest_period": "2025 Q1"
+    },
+    {
+      "province": "NS",
+      "procedure": "Thyroid or Parathyroid Surgery",
+      "file": "a8d6cf55cbbea9e419e2",
+      "rows": 45,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Tonsillectomy and/or Adenoidectomy  (Adult)",
+      "file": "86fb0fdb6d03cd936444",
+      "rows": 17,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Tonsillectomy and/or Adenoidectomy  (Pediatric)",
+      "file": "fffdc235ad2b210c0208",
+      "rows": 45,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Tubal Ligation",
+      "file": "0eb0f8434d9dd989ebca",
+      "rows": 8,
+      "latest_period": "2025 Q1"
+    },
+    {
+      "province": "NS",
+      "procedure": "Vascular Bypass Surgery",
+      "file": "d597f49c06b97118f169",
+      "rows": 16,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Video-Assisted Thoracic Surgery",
+      "file": "86a4339322537fcec09f",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Vitreoretinal Diseases",
+      "file": "dada5d72f74e007b0c06",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Whipple Procedures",
+      "file": "a0536b7b39f055edc0ad",
+      "rows": 18,
+      "latest_period": "2025 Q2"
+    },
+    {
+      "province": "NS",
+      "procedure": "Wound Management",
+      "file": "9e8f56497168fa9829a6",
+      "rows": 9,
+      "latest_period": "2025 Q2"
+    }
+  ]
+}

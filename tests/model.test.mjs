@@ -1,21 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
-});
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+import test from 'node:test';import assert from 'node:assert/strict';import {measure,shown,selection,csv} from '../web/model.mjs';
+test('regional aggregates are never mixed merely because they use All Facilities',()=>{const rows=[{facility:'All Facilities',region:'Province',period:'2026 Q1'},{facility:'All Facilities',region:'Region A',period:'2026 Q1'}];assert.equal(selection(rows,{facility:'All Facilities',region:'Region A'}).length,1);});
+test('zero, missing and separate consult/surgery measures stay distinct',()=>{assert.equal(shown(0,'days'),'0 days');assert.match(shown(null,'days'),/suppressed/);assert.deepEqual(measure({median:20,p90:100,consult_median:10,consult_p90:null},'consult'),{median:10,p90:null});});
+test('new facilities work beyond presets and CSV neutralizes spreadsheet formulas',()=>{const rows=[{province:'NS',procedure:'New procedure',facility:'=2+2',region:'New Zone',period:'2025 Q1',unit:'days',median:0,p90:null}];assert.equal(selection(rows,{facility:'=2+2'}).length,1);assert.match(csv(rows,'surgery'),/'=2\+2/);});

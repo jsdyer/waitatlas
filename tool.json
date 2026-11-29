@@ -1,16 +1,22 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "waitatlas",
+  "title": "Wait Atlas",
+  "description": "Explore published surgical wait times by procedure, facility and reporting period, with historical trends and source definitions.",
+  "category": "places",
+  "tags": [
+    "health",
+    "wait times",
+    "surgery",
+    "British Columbia",
+    "Nova Scotia"
+  ],
+  "icon": "hourglass",
+  "url": "/waitatlas/",
+  "source": "https://github.com/jsdyer/waitatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Open provincial surgical-wait aggregates from BC and Nova Scotia, with reporting periods and definitions; historical measures, not patient estimates."
   }
 }

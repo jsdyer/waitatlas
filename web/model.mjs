@@ -1,7 +1,4 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
-}
+export function measure(row,kind='surgery'){return kind==='consult'?{median:row.consult_median,p90:row.consult_p90}:{median:row.median,p90:row.p90};}
+export function shown(value,unit){return value===null||value===undefined?'Not published / suppressed':Number(value).toLocaleString('en-CA',{maximumFractionDigits:1})+' '+unit;}
+export function selection(rows,{facility='',region='',period=''}={}){return rows.filter(r=>(!facility||r.facility===facility)&&(!region||r.region===region)&&(!period||r.period===period));}
+export function csv(rows,kind){const columns=['province','procedure','facility','region','period','unit','median','p90','waiting','completed','source_id'];const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';return columns.map(quote).join(',')+'\r\n'+rows.map(r=>{const merged={...r,...measure(r,kind)};return columns.map(k=>{let v=String(merged[k]??'');if(/^\s*[=+@-]/.test(v))v="'"+v;return quote(v)}).join(',')}).join('\r\n');}

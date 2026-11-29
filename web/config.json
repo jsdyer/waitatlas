@@ -1,0 +1,52 @@
+{
+  "default_province": "BC",
+  "default_procedure": "Cataract Surgery",
+  "guides": [
+    [
+      "BC",
+      "Cataract Surgery"
+    ],
+    [
+      "BC",
+      "Hip Replacement"
+    ],
+    [
+      "BC",
+      "Knee Replacement"
+    ],
+    [
+      "BC",
+      "Hernia Repair - Abdominal"
+    ],
+    [
+      "NS",
+      "Cataract Surgery"
+    ],
+    [
+      "NS",
+      "Hip Replacement"
+    ],
+    [
+      "NS",
+      "Knee Replacement"
+    ],
+    [
+      "NS",
+      "Gallbladder Surgery"
+    ]
+  ],
+  "related": [
+    {
+      "title": "CareCompass",
+      "url": "https://coolcode.ca/carecompass/"
+    },
+    {
+      "title": "DIN Compare",
+      "url": "https://coolcode.ca/dincompare/"
+    },
+    {
+      "title": "Care Home Atlas",
+      "url": "https://coolcode.ca/carehomeatlas/"
+    }
+  ]
+}
