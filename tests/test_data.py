@@ -52,3 +52,27 @@ class AdditionalSources(unittest.TestCase):
         self.assertEqual(ix['record_count'],sum(e['rows'] for e in ix['procedures']))
         self.assertEqual(ix['record_count'],sum(s['rows'] for s in ix['sources']))
         self.assertTrue({'BC','MB','NS','QC'} <= {e['province'] for e in ix['procedures']})
+
+class RetentionTests(unittest.TestCase):
+    def test_older_or_narrower_mirror_keeps_saved_history_and_date(self):
+        from provinces import preserves_coverage, retain
+        old=[['2026/27 P08','Montréal',[1],None,[3]]]
+        self.assertFalse(preserves_coverage([['2026/27 P04','Montréal',[1],None,[3]]],old))
+        self.assertFalse(preserves_coverage([['2026/27 P08','Montréal',[1],None,None]],old))
+        self.assertTrue(preserves_coverage(old+[['2026/27 P09','Montréal',[2],None,[4]]],old))
+        source,matrix=retain((dict(rows=len(SPECIALTIES),retrieved_at='2026-12-04T14:00:00Z'),old),'Mirror unavailable.')
+        self.assertTrue(source['retained'])
+        self.assertIn('2026-12-04',source['warning'])
+        self.assertEqual(matrix,old)
+        with self.assertRaises(ValueError):retain(None,'Missing')
+
+    def test_mirror_does_not_turn_blanks_into_zero(self):
+        from provinces import mirror_csv,preserves_coverage
+        row={key:'0' for key in SPECIALTIES}
+        row.update(_id=1,PeriodeAttente='2627-P08',Region='RSS06',Urologie=None)
+        row["Delais_d'attente"]='0 à 6 mois'
+        payload=json.dumps({'result':{'total':1,'records':[row]}}).encode()
+        new=qc_rows(mirror_csv(payload),allow_blanks=True)
+        self.assertIsNone(new[0][2][list(SPECIALTIES).index('Urologie')])
+        old=[['2026/27 P08',new[0][1],[0]*len(SPECIALTIES),None,None]]
+        self.assertFalse(preserves_coverage(new,old))

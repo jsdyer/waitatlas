@@ -14,7 +14,11 @@
       "sha256": "077444690d6e8489eec2ba8d468fea72777eaf01c36cc51bbb78afcc44784a19",
       "licence": "Open Government Licence – British Columbia",
       "rows": 202953,
-      "definition": "Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April."
+      "definition": "Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April.",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null
     },
     {
       "id": "bc-interim",
@@ -26,7 +30,11 @@
       "sha256": "5d801d6aabe8a2709c2d9fa2a9cc5f8d60516b9d5b698e024f773017684d04ce",
       "licence": "Open Government Licence – British Columbia",
       "rows": 3203,
-      "definition": "Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April."
+      "definition": "Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April.",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null
     },
     {
       "id": "ns",
@@ -40,7 +48,11 @@
       "rows": 4014,
       "coverage": "Q4 2022 to Q2 2025",
       "excluded_rolling_or_provider_rows": 2561,
-      "definition": "Days from decision to surgery, excluding emergencies and patient-unavailable days. Consult waits are a separate referral-to-consult measure for patients who needed surgery. Rolling/provider rows are excluded from this dated facility trend explorer."
+      "definition": "Days from decision to surgery, excluding emergencies and patient-unavailable days. Consult waits are a separate referral-to-consult measure for patients who needed surgery. Rolling/provider rows are excluded from this dated facility trend explorer.",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null
     },
     {
       "id": "mb-cataract",
@@ -52,7 +64,11 @@
       "rows": 78,
       "definition": "Monthly median in weeks. First and second eyes are combined. The workbook covers a rolling window. Confidential and no-service cells have no numeric wait.",
       "licence": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)",
-      "licence_url": "https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf"
+      "licence_url": "https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null
     },
     {
       "id": "mb-hipknee",
@@ -64,7 +80,11 @@
       "rows": 325,
       "definition": "Monthly median in weeks. Primary and revision operations have separate sheets. The combined series overlaps them. The workbook covers a rolling window. Confidential and no-service cells have no numeric wait.",
       "licence": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)",
-      "licence_url": "https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf"
+      "licence_url": "https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null
     },
     {
       "id": "mb-cardiac",
@@ -76,7 +96,11 @@
       "rows": 65,
       "definition": "Monthly median in days. CABG means coronary artery bypass graft. Combined rows overlap the individual urgency groups. The workbook covers a rolling window. Confidential and no-service cells have no numeric wait.",
       "licence": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)",
-      "licence_url": "https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf"
+      "licence_url": "https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null
     },
     {
       "id": "qc",
@@ -88,7 +112,12 @@
       "rows": 15411,
       "licence": "Chirurgies – Portrait de la liste d’attente. CC BY 4.0. CoolCode translated labels and regrouped published counts.",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "definition": "Each fiscal period shows the operating room queue at period end. Waiting starts at the decision to operate. Québec has 13 periods per fiscal year. The same case may appear in several periods. Cardiac and vascular coverage is partial. Other procedures include non-surgical procedures under general anaesthesia."
+      "definition": "Each fiscal period shows the operating room queue at period end. Waiting starts at the decision to operate. Québec has 13 periods per fiscal year. The same case may appear in several periods. Cardiac and vascular coverage is partial. Other procedures include non-surgical procedures under general anaesthesia.",
+      "checked_at": "2026-12-04T14:02:14.105486+00:00",
+      "attempted_at": "2026-12-04T14:02:14.105486+00:00",
+      "retained": false,
+      "warning": null,
+      "mirror": false
     }
   ],
   "procedures": [
@@ -1734,5 +1763,6 @@
       "rows": 1401,
       "latest_period": "2026/27 P08"
     }
-  ]
+  ],
+  "retained_sources": []
 }

@@ -120,7 +120,7 @@ def mb_rows(raw, key):
     return result
 
 
-def qc_rows(raw):
+def qc_rows(raw, allow_blanks=False):
     grouped = {}
     rows = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')),delimiter=';')
     if set(rows.fieldnames) != {'PeriodeAttente','Delais_d_attente','Region',*SPECIALTIES}:
@@ -134,8 +134,9 @@ def qc_rows(raw):
         if not re.fullmatch('RSS[0-9]{2}',code):
             raise ValueError('Review Québec region')
         region = QC_REGIONS[int(code[3:])] + ' (' + code + ')'
-        values = [int(r[k]) for k in SPECIALTIES]
-        if min(values)<0 or sum(values[1:]) != values[0]:
+        values = [None if allow_blanks and r[k]=='' else int(r[k]) for k in SPECIALTIES]
+        known = [v for v in values if v is not None]
+        if not known or min(known)<0 or (None not in values and sum(values[1:]) != values[0]):
             raise ValueError('Inconsistent Québec totals')
         bands = grouped.setdefault((period,region), [None]*3)
         i = BANDS.index(r['Delais_d_attente'])
@@ -146,7 +147,7 @@ def qc_rows(raw):
     return [[period,region,*bands] for (period,region),bands in sorted(grouped.items())]
 
 
-def collect(read, now):
+def collect(read, now, previous=None):
     records, sources = [], []
     for key,(page,_,definition) in MB_FILES.items():
         url = MB+'historical/'+key+'.xlsx'
@@ -158,20 +159,78 @@ def collect(read, now):
             rows=len(rows),definition=definition+' The workbook covers a rolling window. Confidential and no-service cells have no numeric wait.',
             licence='Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)',
             licence_url='https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf'))
-    meta = json.loads(read(QC_API,'qc'))['result']
+    source,matrix = collect_quebec(read,now,previous)
+    sources.append(source)
+    return records,sources,matrix
+
+
+def mirror_csv(raw):
+    result=json.loads(raw)['result']
+    records=result['records']
+    if result['total'] != len(records) or result.get('total_was_estimated'):
+        raise ValueError('Incomplete Québec mirror')
+    out=io.StringIO()
+    writer=csv.DictWriter(out,fieldnames=['PeriodeAttente','Delais_d_attente','Region',*SPECIALTIES],delimiter=';')
+    writer.writeheader()
+    for record in records:
+        record.pop('_id')
+        record['Delais_d_attente']=record.pop("Delais_d'attente")
+        writer.writerow(record)
+    return out.getvalue().encode()
+
+
+def preserves_coverage(matrix, previous):
+    # Older mirrors and partial replacement files must never displace more complete rows.
+    def present(data):
+        return {(p,r,i,j) for p,r,*bands in data for i,b in enumerate(bands)
+                if b is not None for j,v in enumerate(b) if v is not None}
+    return present(previous) <= present(matrix)
+
+
+def retain(previous, reason):
+    if previous is None:
+        raise ValueError('Cannot seed Québec data. '+reason)
+    source,matrix=previous
+    if not matrix or source['rows'] != len(matrix)*len(SPECIALTIES):
+        raise ValueError('Invalid previous Québec capture')
+    warning=reason+' Showing the saved Québec edition through '+matrix[-1][0]+', retrieved '+source['retrieved_at'][:10]+'.'
+    print('::warning::'+warning)
+    return dict(source,retained=True,warning=warning),matrix
+
+
+def collect_quebec(read,now,previous):
+    try:
+        meta = json.loads(read(QC_API,'qc'))['result']
+    except OSError:
+        return retain(previous,'The Québec catalogue could not be reached.')
     if meta['license_id']!='cc-by':
         raise ValueError('Review Québec licence')
     resource, = [r for r in meta['resources'] if r['url'].endswith('Chirurgie_ListeAttente.csv')]
     url = resource['url']
     if not url.startswith('https://www.msss.gouv.qc.ca/'):
         raise ValueError('Review Québec publisher URL')
-    raw = read(url,'q.csv')
-    matrix = qc_rows(raw)
+    mirror=False
+    try:
+        raw = read(url,'q.csv')
+    except OSError as error:
+        reason='The Québec ministry download returned HTTP '+str(error.code)+'.' if hasattr(error,'code') else 'The Québec ministry download could not finish.'
+        url=QC+'api/3/action/datastore_search?resource_id='+resource['id']+'&limit=10000'
+        try:
+            raw=read(url,'ds')
+        except OSError:
+            return retain(previous,reason+' The provincial mirror could not be reached.')
+        mirror=True
+    matrix = qc_rows(mirror_csv(raw) if mirror else raw, allow_blanks=mirror)
+    if previous and not preserves_coverage(matrix,previous[1]):
+        label=reason+' The provincial mirror' if mirror else 'The new ministry file'
+        return retain(previous,label+' omits previously published data'+(' and ends at '+matrix[-1][0] if matrix else '')+'.')
+    if mirror and previous and matrix[-1][0]==previous[1][-1][0] and matrix!=previous[1]:
+        return retain(previous,reason+' The same-period mirror differs from the saved edition.')
     if len(matrix)<1000 or len({r[1] for r in matrix})<16:
         raise ValueError('Short Québec history')
-    sources.append(dict(id='qc',title='Québec · Ministère de la Santé et des Services sociaux, SIMASS',
+    source=dict(id='qc',mirror=mirror,title='Québec · Ministère de la Santé et des Services sociaux, SIMASS',
         page=QC+'dataset/'+QC_SLUG,url=url,retrieved_at=now,sha256=hashlib.sha256(raw).hexdigest(),
         rows=len(matrix)*len(SPECIALTIES),licence='Chirurgies – Portrait de la liste d’attente. CC BY 4.0. CoolCode translated labels and regrouped published counts.',
         licence_url='https://creativecommons.org/licenses/by/4.0/',
-        definition='Each fiscal period shows the operating room queue at period end. Waiting starts at the decision to operate. Québec has 13 periods per fiscal year. The same case may appear in several periods. Cardiac and vascular coverage is partial. Other procedures include non-surgical procedures under general anaesthesia.'))
-    return records,sources,matrix
+        definition='Each fiscal period shows the operating room queue at period end. Waiting starts at the decision to operate. Québec has 13 periods per fiscal year. The same case may appear in several periods. Cardiac and vascular coverage is partial. Other procedures include non-surgical procedures under general anaesthesia.')
+    return source,matrix

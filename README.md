@@ -38,6 +38,8 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 ```
 
+If the Québec ministry download is unavailable, the collector checks the official Données Québec DataStore copy. An incomplete response fails validation. An older or narrower edition cannot replace saved coverage. When a download fails and the mirror cannot supply a complete update, a visible warning identifies the saved edition. The status file lists `retained_sources` and separates the collection attempt from each source’s last successful check. If only the runner is affected, run the same refresh from a network where the public ministry download works, verify the sources and tests, then commit the validated edition. The monthly job will preserve newer coverage.
+
 The collector uses Python standard libraries. Browser smoke checks use the template's test-only Playwright dependency. Builds are offline and `dist/` is not committed. Commit source/config/validated `web/data/` changes and push main; successful Pages Actions publish. The monthly `refresh.yml` collector also supports manual dispatch and has a separate schedule guard. The hub watchdog uses `data/status.json`, `checked_at` and `record_count`; source editions must be reviewed separately from collector freshness.
 
 No API keys are required. Filters run locally against public CoolCode files; the shared counter receives the tool ID only. Share links include the selected public procedure/facility/period, so use them only when you want to share those selections. No account or persistent personal search history is used.

@@ -71,7 +71,7 @@ function render() {
   const values = r => queue ? r : measure(r,kind);
   const display = (r,key) => {
     const v = values(r)[key];
-    if (queue) return v == null ? 'No published row' : v.toLocaleString('en-CA');
+    if (queue) return v == null ? 'No published value' : v.toLocaleString('en-CA');
     if (mb && v == null) {
       if (r.median_raw.startsWith('N/S')) return 'No service reported';
       if (r.median_raw.startsWith('C/V')) return 'Withheld for privacy';
@@ -118,6 +118,11 @@ function render() {
   const source = index.sources.find(s=>s.id===row.source_id);
   $('definition').textContent = source.definition;
   $('message').textContent = row.procedure+' · '+history.length+' published period'+(history.length===1?'':'s')+' · latest '+history.at(-1).period;
+  if (source.warning) {
+    const note = el('p',source.warning);
+    note.className = 'notice';
+    $('message').append(note);
+  }
   const link = el('a',source.title);
   link.href = source.page;
   $('source-date').replaceChildren(link,' · Retrieved '+source.retrieved_at.slice(0,10)+(source.resource_updated?' · Source updated '+source.resource_updated.slice(0,10):''));

@@ -9,7 +9,8 @@ def source_html(s):
     licence=h(s['licence'])
     if s.get('licence_url'):
         licence='<a href="'+h(s['licence_url'])+'">'+licence+'</a>'
-    return '<article class="source"><h3>'+h(s['title'])+'</h3><p>'+h(s['definition'])+'</p><p>Source updated '+h(s.get('resource_updated')or'not supplied')+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><p>'+licence+'</p><a href="'+h(s['page'])+'">Official source</a> · <a href="'+h(s['url'])+'">Source download</a></article>'
+    notice='<p class="notice">'+h(s['warning'])+'</p>' if s.get('warning') else ''
+    return '<article class="source"><h3>'+h(s['title'])+'</h3>'+notice+'<p>'+h(s['definition'])+'</p><p>Source updated '+h(s.get('resource_updated')or'not supplied')+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><p>'+licence+'</p><a href="'+h(s['page'])+'">Official source</a> · <a href="'+h(s['url'])+'">Source download</a></article>'
 
 def fields(province):
     return [('median','Median')] + ([] if province=='MB' else [('p90','90th percentile')])
@@ -44,5 +45,5 @@ def generate(stage,tool):
         out=io.StringIO();columns=list(rows[0]);writer=csv.DictWriter(out,fieldnames=columns);writer.writeheader()
         for r in rows:writer.writerow({k:("'"+str(v)if re.match(r'^\s*[=+@-]',str(v))else v)for k,v in r.items()})
         (folder/'history.csv').write_text('\ufeff'+out.getvalue())
-    page=stage/'index.html';text=page.read_text().replace('<!-- guide-links -->','<ul class="guide-list">'+''.join(links)+'</ul>').replace('<!-- sources -->',''.join(source_html(s)for s in data['sources'])).replace('<!-- related -->',related).replace('<!-- initial-result -->',initial).replace('<!-- capture-summary -->','<p>'+f"{data['record_count']:,}"+' dated results across '+str(data['procedure_count'])+' provincial series. Retrieved '+h(data['checked_at'][:10])+'. Each result shows its reporting period.</p>');page.write_text(text)
+    page=stage/'index.html';text=page.read_text().replace('<!-- guide-links -->','<ul class="guide-list">'+''.join(links)+'</ul>').replace('<!-- sources -->',''.join(source_html(s)for s in data['sources'])).replace('<!-- related -->',related).replace('<!-- initial-result -->',initial).replace('<!-- capture-summary -->','<p>'+f"{data['record_count']:,}"+' dated results across '+str(data['procedure_count'])+' provincial series. Collection run '+h(data['checked_at'][:10])+'. Each result shows its own reporting period and retrieval date.</p>');page.write_text(text)
     (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+h(url)+'</loc></url>'for url in urls)+'</urlset>')
