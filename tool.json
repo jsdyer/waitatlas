@@ -1,7 +1,7 @@
 {
   "id": "waitatlas",
   "title": "Wait Atlas",
-  "description": "Explore published surgery waits in BC, Manitoba, New Brunswick and Nova Scotia, historical Newfoundland and Labrador zone reports, and Québec waiting lists.",
+  "description": "Look up published surgery waits, explore Québec waiting lists and browse historical Ontario queues. Nine provinces have records, with different dates and measures.",
   "category": "places",
   "tags": [
     "health",
@@ -13,7 +13,10 @@
     "Québec",
     "waiting lists",
     "New Brunswick",
-    "Newfoundland and Labrador"
+    "Newfoundland and Labrador",
+    "Alberta",
+    "Ontario",
+    "Saskatchewan"
   ],
   "icon": "activity",
   "url": "/waitatlas/",
@@ -23,6 +26,6 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Monthly source checks; source reporting periods vary",
-    "detail": "Provincial sources report completed waits in five provinces, including historical Newfoundland and Labrador figures. Québec reports cases still waiting. Periods and definitions vary."
+    "detail": "Provincial reports include completed waits in seven provinces, Québec queue counts and historical Ontario averages. Check each reporting period before comparing."
   }
 }

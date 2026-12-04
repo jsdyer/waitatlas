@@ -4,7 +4,7 @@ from html import escape as h
 from urllib.parse import urlencode
 
 def slug(text):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',text).encode('ascii','ignore').decode().lower()).strip('-')
-def value(n,unit):return 'Not published / suppressed'if n is None else f'{n:g} {unit}'
+def value(n,unit):return f'{n:,} people' if unit=='people' else 'Not published / suppressed'if n is None else f'{n:g} {unit}'
 def source_html(s):
     licence=h(s['licence'])
     if s.get('licence_url'):
@@ -18,6 +18,7 @@ def source_html(s):
     return '<article class="source"><h3>'+h(s['title'])+'</h3>'+notice+'<p>'+h(s['definition'])+'</p><p>Source updated '+h(s.get('resource_updated')or'not supplied')+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><p>'+licence+'</p><a href="'+h(s['page'])+'">Official source</a>'+report+'</article>'
 
 def fields(province):
+    if province=='ON':return [('average_waiting','Average number waiting')]
     return [('median','Median')] + ([] if province=='MB' else [('p90','90th percentile')])
 
 def card(row):
@@ -28,10 +29,15 @@ def card(row):
         heading,scope=scope,'Historical zone report'
     if row['province']=='NB':
         heading,scope='New Brunswick','Province-wide'
+    if row['province'] in ('AB','ON','SK'):
+        heading={'AB':'Alberta','ON':'Ontario','SK':'Saskatchewan'}[row['province']] if scope=='Total' else scope
+        scope='Historical waiting list' if row['province']=='ON' else 'Province-wide' if scope=='Total' else 'Hospital area'
+    if row.get('waiting') is not None:
+        waits+='<p>Waiting at period end · '+str(int(row['waiting']))+'</p>'
     if row.get('completed') is not None:
         waits+='<p>Completed cases · '+str(int(row['completed']))+'</p>'
     if row.get('report'):
-        label='Latest hospital breakdown' if row['province']=='NB' else 'Official quarterly report'
+        label={'NB':'Latest hospital breakdown','AB':'Provincial annual report (PDF)','SK':'Provincial chart','ON':'Historical source table'}.get(row['province'],'Official quarterly report')
         waits+='<a href="'+h(row['report'])+'">'+label+'</a>'
     return '<article class="record"><h3>'+h(heading)+'</h3><p>'+h(scope+' · '+row['period'])+'</p>'+waits+'</article>'
 
@@ -57,14 +63,20 @@ def generate(stage,tool):
         timeline=[r for r in rows if r['facility']in ['All Facilities','Provincial']and r['region']in ['All Health Authorities','Total']];timeline.sort(key=lambda r:r['order'],reverse=True)
         if province=='NL':
             title=procedure+' wait times in Newfoundland and Labrador (historical)'
+        if province=='ON':
+            title=procedure+' waiting list size in Ontario (historical)'
+        if province=='SK':
+            title='Saskatchewan surgical waits by '+('month' if 'month' in procedure else 'hospital area')
         explorer='../../?'+urlencode({'province':province,'procedure':procedure})+'#search'
         history='<h2>Provincial history</h2>'+history_table(timeline,province)
         if province=='NL':
             history='<p>The province reports separate zones here. Choose a zone in the explorer to see its history.</p>'
+        notice='These records describe past waits. Your appointment can differ. Missing values may be suppressed or unavailable. Provincial, regional and facility results overlap.'
+        if province=='ON':
+            notice='These historical averages count people waiting. The 2022 figure covers January to September. <a href="https://www.ontariohealth.ca/system/reporting/wait-times">Look up current waits at Ontario Health</a>.'
         body=(
             '<h1>'+h(title)+'</h1><p>Latest period in this capture · '+h(current_period)+'</p>'
-            '<p class="notice">These records describe past waits. Your appointment can differ. '
-            'Missing values may be suppressed or unavailable. Provincial, regional and facility results overlap.</p>'
+            '<p class="notice">'+notice+'</p>'
             '<div class="actions"><a href="'+h(explorer)+'">Explore locations and periods</a>'
             '<a href="history.csv">Download the captured history</a></div>'
             '<h2>Latest source results</h2><div class="results">'+''.join(card(r) for r in current)+'</div>'

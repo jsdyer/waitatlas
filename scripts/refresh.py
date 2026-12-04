@@ -1,7 +1,7 @@
 """Collect selected public provincial aggregates. No patient-level data or CIHI reuse."""
 from pathlib import Path
 from datetime import datetime,timezone
-import atlantic
+import atlantic,other_reports
 from provinces import collect,SPECIALTIES
 import argparse,csv,io,json,hashlib,re,urllib.request,zipfile,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
@@ -90,11 +90,12 @@ def main(cache=None):
         source.update(checked_at=source['retrieved_at'],attempted_at=now)
         source.setdefault('retained',False)
         source.setdefault('warning',None)
-    add_atlantic(out,saved,records,sources,lambda url,name:(cache/name).read_bytes() if cache else fetch(url),now)
+    for reports in (atlantic,other_reports):
+        add_reports(reports,out,saved,records,sources,lambda url,name:(cache/name).read_bytes() if cache else fetch(url),now)
     publish(out,records,sources,matrix,now)
 
-def add_atlantic(out,saved,records,sources,get,now):
-    for code in atlantic.INFO:
+def add_reports(reports,out,saved,records,sources,get,now):
+    for code in reports.INFO:
         source=next((s for s in saved.get('sources',[]) if s['id']==code),None)
         prior=None
         if source:
@@ -103,7 +104,7 @@ def add_atlantic(out,saved,records,sources,get,now):
                 if entry['province']==code.upper():
                     old.extend(json.loads((out/'procedures'/(entry['file']+'.json')).read_text()))
             prior=(source,old)
-        updated,rows=atlantic.capture(code,get,now,prior)
+        updated,rows=reports.capture(code,get,now,prior)
         sources.append(updated)
         records.extend(rows)
 

@@ -69,6 +69,38 @@
     [
       "NL",
       "Knee Replacement"
+    ],
+    [
+      "AB",
+      "Cataract Surgery"
+    ],
+    [
+      "AB",
+      "Hip Replacement"
+    ],
+    [
+      "AB",
+      "Knee Replacement"
+    ],
+    [
+      "AB",
+      "Breast cancer surgery"
+    ],
+    [
+      "SK",
+      "All surgeries by month"
+    ],
+    [
+      "SK",
+      "All surgeries by quarter and hospital area"
+    ],
+    [
+      "ON",
+      "All services"
+    ],
+    [
+      "ON",
+      "Orthopaedic Surgery"
     ]
   ],
   "related": [
@@ -86,11 +118,14 @@
     }
   ],
   "provinces": {
+    "AB": "Alberta",
     "BC": "British Columbia",
     "MB": "Manitoba",
     "NB": "New Brunswick",
     "NL": "Newfoundland and Labrador",
     "NS": "Nova Scotia",
-    "QC": "Québec"
+    "ON": "Ontario",
+    "QC": "Québec",
+    "SK": "Saskatchewan"
   }
 }

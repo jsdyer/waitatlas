@@ -2,7 +2,7 @@ name: Refresh public dataset
 on:
   push:
     branches: [main]
-    paths: ['scripts/refresh.py', 'scripts/provinces.py', 'scripts/atlantic.py', '.github/workflows/refresh.yml']
+    paths: ['scripts/refresh.py', 'scripts/provinces.py', 'scripts/atlantic.py', 'scripts/other_reports.py', '.github/workflows/refresh.yml']
   schedule:
     - cron: '17 11 5 * *'
   workflow_dispatch:
@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Ensure PDF text extraction is available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - run: python3 scripts/refresh.py
       - run: python3 -m unittest discover -s tests && node --test tests/*.test.mjs && python3 scripts/build.py
       - name: Save and publish the verified edition

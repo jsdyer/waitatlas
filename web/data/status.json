@@ -4,8 +4,8 @@
     "qc"
   ],
   "checked_at": "2026-12-04T14:43:46.467322+00:00",
-  "record_count": 226093,
-  "procedure_count": 244,
+  "record_count": 226488,
+  "procedure_count": 277,
   "sources": [
     {
       "id": "bc-historical",
@@ -181,6 +181,64 @@
         "https://www.gov.nl.ca/hcs/wait-times/2024-2025/q1/total-knee-replacement-surgery/": "643da05af6929726297ff134068fd0b8f85ab3e7aed0bc4f3771c94bd77ad326"
       },
       "sha256": "39b504bdf23dcb6a41fd7f28d7c48962aaaf8dbae922a33367831156129a42ac"
+    },
+    {
+      "title": "Alberta Hospital and Surgical Health Services annual report",
+      "page": "https://open.alberta.ca/publications/3111-0797",
+      "url": "https://open.alberta.ca/publications/3111-0797",
+      "licence": "Contains information licensed under the Open Government Licence – Alberta.",
+      "licence_url": "https://open.alberta.ca/licence",
+      "definition": "Fiscal years start in April. The clock runs from ready to treat until surgery. The priority procedure table reports weeks. Cancer categories use days and cover adults at adult facilities. Breast includes reconstruction. Cancer volumes can include cases without valid wait dates.",
+      "id": "ab",
+      "rows": 40,
+      "retrieved_at": "2026-12-04T15:05:26.532440+00:00",
+      "checked_at": "2026-12-04T15:05:26.532440+00:00",
+      "attempted_at": "2026-12-04T15:05:26.532440+00:00",
+      "retained": false,
+      "warning": null,
+      "report_hashes": {
+        "https://open.alberta.ca/api/3/action/package_show?id=3111-0797": "212042e47d9720e504b3bf157f6628898fd75b66fa1ec7f2c11045de9c23f149",
+        "https://open.alberta.ca/dataset/8aafb2db-fbcc-4bc5-8647-3b7b59b4cdd6/resource/2f2dc8c9-f67e-4da9-9d7c-c37d5ab3f31e/download/hshs-annual-report-2025-2026.pdf": "9a29511f254a6fe747cb99523d00939adc28817e8ef2937699b1e4af7b1b18fa"
+      },
+      "sha256": "72b1a12c799599986dc0cbc0c31f0d4194881b551ba282a40be099c314902d57"
+    },
+    {
+      "title": "Saskatchewan Surgical Registry",
+      "page": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/surgery/surgical-performance-and-wait-times",
+      "url": "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/surgery/surgical-performance-and-wait-times",
+      "licence": "Government of Saskatchewan. Selected statistics for non-commercial use.",
+      "licence_url": "https://www.saskatchewan.ca/copyright",
+      "definition": "Days from booking to surgery, excluding days unavailable. All specialties and emergencies are included. Most endoscopy is excluded. Monthly waits cover the province. Quarterly results group hospitals by area and include the queue at quarter end. Official charts roll forward.",
+      "id": "sk",
+      "rows": 263,
+      "retrieved_at": "2026-12-04T15:05:26.532440+00:00",
+      "checked_at": "2026-12-04T15:05:26.532440+00:00",
+      "attempted_at": "2026-12-04T15:05:26.532440+00:00",
+      "retained": false,
+      "warning": null,
+      "report_hashes": {
+        "https://public.tableau.com/views/Mediantrend/Pctldash.csv?:showVizHome=no": "45ed8395f01c998cf4e7ef9b4368d6bbd01b27fa2c642a58b9872d769640b574",
+        "https://public.tableau.com/views/Percentile3mth/pctldash.pdf?:showVizHome=no": "54d153f897e4d13183ca4d40a8e3c07f4ae8d737fad766f320d57909b3fd370e"
+      },
+      "sha256": "eafb3025bb36a4df0c5e008339f9c91d1c87744160129db8b5a095270dbb6955"
+    },
+    {
+      "title": "Ontario historical surgical queues · Financial Accountability Office of Ontario",
+      "page": "https://fao-on.org/en/report/health-2023/",
+      "url": "https://fao-on.org/en/report/health-2023/#tabA-2",
+      "licence": "Selected figures from Ontario Health Sector Spending Plan Review, Table A-2, based on Ontario Health data. © King’s Printer for Ontario, 2023.",
+      "definition": "Historical average number on the surgical waiting list for each service. The first three years cover January to December. The 2022 average covers January to September only. These counts cannot tell you how many days someone waited.",
+      "id": "on",
+      "rows": 92,
+      "retrieved_at": "2026-12-04T15:05:26.532440+00:00",
+      "checked_at": "2026-12-04T15:05:26.532440+00:00",
+      "attempted_at": "2026-12-04T15:05:26.532440+00:00",
+      "retained": false,
+      "warning": null,
+      "report_hashes": {
+        "https://fao-on.org/en/report/health-2023/": "f4ffd07df92ffd1716f19e8552dc5142c99ccf7d9313a62c8745be3e244c79d7"
+      },
+      "sha256": "4a2418c6201987f30a345c9c3c24a8776ce33fc02bc7633604fdc064be3a3c22"
     }
   ]
 }
