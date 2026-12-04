@@ -1,1 +1,124 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surgical Wait Times by Procedure and Province · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs"></script></head><body data-tool-id="{{TOOL_ID}}"><header><a class="brand" href="https://coolcode.ca/">CoolCode / Health records</a><a href="#sources">Sources and definitions</a></header><main><p class="eyebrow">Published surgical waits</p><h1>{{TITLE}}</h1>{{COMMITMENTS}}<p class="intro">See how long patients waited for a procedure at a particular facility, then read how that published measure changed over time.</p><!-- capture-summary --><p class="notice">These are historical reported waits, not an estimate for your appointment. BC and Nova Scotia use different definitions and reporting periods. Missing or suppressed values remain missing. Consult waits and surgery waits are separate measures and cannot be added into an individual total.</p><section class="search-panel" id="search"><div class="filters"><label>Province<select id="province"></select></label><label>Procedure<select id="procedure"></select></label><label>Health authority or zone<select id="region"></select></label><label>Facility or provincial aggregate<select id="facility"></select></label><label>Reporting period<select id="period"></select></label><label>Wait measured<select id="kind"><option value="surgery">Surgery</option><option value="consult">Surgical consult (NS only)</option></select></label></div><div class="actions"><button id="export">Export selected facility history</button><button id="share">Copy selection link</button><span id="share-status" role="status"></span></div></section><p id="message" role="status">Loading the published example…</p><p id="source-date" class="source-date"></p><p id="definition"></p><div id="summary" class="results"><!-- initial-result --></div><section><h2>Recent published periods</h2><p>Median (50%) and 90th percentile in the source’s units. Missing values have no bar. These are published aggregates; no combined averages or interpolated periods are calculated.</p><div id="chart"></div><details><summary>All available periods for the selected facility</summary><div id="history" class="table-scroll"></div></details></section><section><h2>Procedure guides with published results</h2><!-- common-use-links --><!-- guide-links --></section><section id="sources"><h2>Sources, coverage and dates</h2><!-- sources --><h3>Other provinces and national comparisons</h3><p>This release imports BC and NS openly licensed aggregates. For current results elsewhere, use <a href="https://www.ontariohealth.ca/system/reporting/wait-times">Ontario Health</a>, <a href="https://www.gov.mb.ca/health/waittime/">Manitoba Health</a> or <a href="https://www.cihi.ca/en/explore-wait-times-for-priority-procedures-across-canada">CIHI’s national explorer</a>. These are external source links, not imported coverage.</p><p>CIHI requires written permission to incorporate its materials into software. Its numbers are not republished here. Nova Scotia’s captured open-data edition ends in 2025 Q2; <a href="https://waittimes.novascotia.ca/">its current public wait-time website</a> may have newer results.</p><h3>Privacy and interpretation</h3><p>Filters run in your browser using public files hosted by CoolCode. Share links contain the chosen procedure, facility and period. No account, medical history or patient information is collected. The aggregate counter receives only this tool’s ID. For your own appointment, ask your referring provider; urgency and changing circumstances affect individual waits.</p><!-- related --></section></main><footer><a href="{{SOURCE_URL}}">Source code and refresh instructions</a> · {{ISSUE_LINK}}</footer></body></html>
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surgical Wait Times by Procedure and Province · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs">
+</script>
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<header>
+<a class="brand" href="https://coolcode.ca/">CoolCode / Health records</a>
+<a href="#sources">Sources and definitions</a>
+</header>
+<main>
+<p class="eyebrow">Published surgical waits</p>
+<h1>{{TITLE}}</h1>{{COMMITMENTS}}<p class="intro">Look up surgery waits in British Columbia, Manitoba and Nova Scotia. In Québec, explore how many cases were still waiting at the end of each reporting period.</p>
+<p class="notice">These records describe past patients. Your own wait depends on your care team and circumstances. Provinces measure different things.</p>
+<nav class="examples" aria-label="Try a published example">Try
+<a href="?province=BC&amp;procedure=Cataract+Surgery#search">BC cataracts</a>
+<a href="?province=MB&amp;procedure=Hip+Replacement#search">Manitoba hips</a>
+<a href="?province=NS&amp;procedure=Knee+Replacement&amp;kind=consult#search">Nova Scotia knee consults</a>
+<a href="?province=QC&amp;procedure=Orthopaedic+surgery&amp;region=Montr%C3%A9al+%28RSS06%29#search">Montréal orthopaedics</a>
+</nav>
+<section class="search-panel" id="search">
+<div class="filters">
+<label>Province<select id="province">
+</select>
+</label>
+<label>
+<span id="procedure-label">Procedure</span>
+<select id="procedure">
+</select>
+</label>
+<label>Region or health authority<select id="region">
+</select>
+</label>
+<label>
+<span id="facility-label">Facility or aggregate</span>
+<select id="facility">
+</select>
+</label>
+<label>Reporting period<select id="period">
+</select>
+</label>
+<label>Wait measured<select id="kind">
+<option value="surgery">Surgery</option>
+<option value="consult">Surgical consult (NS only)</option>
+</select>
+</label>
+</div>
+<div class="actions">
+<a href="#elsewhere">Other provinces</a>
+<button disabled id="export">Export history as CSV</button>
+<button disabled id="share">Copy selection link</button>
+<span id="share-status" role="status">
+</span>
+</div>
+</section>
+<p id="message" role="status">Loading the published example…</p>
+<div id="summary" class="results">
+<!-- initial-result -->
+</div>
+<p id="definition">
+</p>
+<p id="source-date" class="source-date">
+</p>
+<section>
+<h2>Recent published periods</h2>
+<p id="chart-note">
+</p>
+<div id="chart">
+</div>
+<details>
+<summary>All available periods</summary>
+<div id="history" class="table-scroll">
+</div>
+</details>
+</section>
+<section>
+<h2>Procedure guides with published results</h2>
+<!-- common-use-links -->
+<!-- guide-links -->
+</section>
+<section id="elsewhere">
+<h2>Looking for another province?</h2>
+<p>Open the provincial reports below for results outside this collection.</p>
+<ul class="guide-list">
+<li>
+<a href="https://www.alberta.ca/health-system-dashboard">Alberta health system dashboard</a>
+</li>
+<li>
+<a href="https://www1.gnb.ca/0217/SurgicalWaitTimes/Reports/Index-e.aspx">New Brunswick surgical waits</a>
+</li>
+<li>
+<a href="https://www.gov.nl.ca/hcs/wait-times/data/">Newfoundland and Labrador wait times</a>
+</li>
+<li>
+<a href="https://www.ontariohealth.ca/system/reporting/wait-times">Ontario Health wait times</a>
+</li>
+<li>
+<a href="https://www.princeedwardisland.ca/en/information/health-pei/surgery-wait-times">Prince Edward Island surgery waits</a>
+</li>
+<li>
+<a href="https://www.saskatchewan.ca/residents/health/accessing-health-care-services/surgery/surgical-performance-and-wait-times">Saskatchewan surgical waits</a>
+</li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources, coverage and dates</h2>
+<!-- capture-summary -->
+<!-- sources -->
+<h3>More reports</h3>
+<p>For national comparisons, visit <a href="https://www.cihi.ca/en/explore-wait-times-for-priority-procedures-across-canada">CIHI’s national explorer</a>. For Nova Scotia, <a href="https://waittimes.novascotia.ca/">its current public wait-time website</a> may have newer results.</p>
+<h3>Privacy and interpretation</h3>
+<p>Filters run in your browser using public files hosted by CoolCode. Share links contain the chosen procedure, facility and period. No account, medical history or patient information is collected. The aggregate counter receives only this tool’s ID. For your own appointment, ask your referring provider; urgency and changing circumstances affect individual waits.</p>
+<!-- related -->
+</section>
+</main>
+<footer>
+<a href="{{SOURCE_URL}}">Source code and refresh instructions</a> · {{ISSUE_LINK}}</footer>
+</body>
+</html>

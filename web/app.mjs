@@ -1,13 +1,150 @@
-import {measure,shown,selection,csv} from './model.mjs';
-const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-let index,config,rows=[],token=0;const cache=new Map();
-function options(id,values,preferred){$(id).replaceChildren(...values.map(([value,label])=>{const o=el('option',label);o.value=value;return o;}));if(values.some(v=>v[0]===preferred))$(id).value=preferred;}
-function facilities(preferred){const region=$('region').value;options('facility',[...new Set(rows.filter(r=>r.region===region).map(r=>r.facility))].sort((a,b)=>{const whole=['All Facilities','Provincial'];return Number(whole.includes(b))-Number(whole.includes(a))||a.localeCompare(b)}).map(f=>[f,f]),preferred);}
-function procedures(preferred){const list=index.procedures.filter(p=>p.province===$('province').value);options('procedure',list.map(p=>[p.file,p.procedure]),list.find(p=>p.procedure===preferred)?.file);}
-async function load(params={}){const generation=++token;$('message').textContent='Loading the published procedure history…';try{const file=$('procedure').value;if(!cache.has(file)){const response=await fetch('./data/procedures/'+file+'.json');if(!response.ok)throw Error('The procedure file could not load.');cache.set(file,await response.json());}if(generation!==token)return;rows=cache.get(file);options('region',[...new Set(rows.map(r=>r.region))].sort((a,b)=>Number(['All Health Authorities','Total'].includes(b))-Number(['All Health Authorities','Total'].includes(a))||a.localeCompare(b)).map(v=>[v,v]),params.region);facilities(params.facility);const periods=[...new Map(rows.map(r=>[r.period,r.order])).entries()].sort((a,b)=>b[1]-a[1]);options('period',periods.map(([p])=>[p,p]),params.period);$('kind').disabled=$('province').value==='BC';if($('kind').disabled)$('kind').value='surgery';else if(params.kind==='consult')$('kind').value='consult';render();}catch(e){$('message').textContent=e.message+' Previous results remain below.';}}
-function render(){const facility=$('facility').value,region=$('region').value,period=$('period').value,kind=$('kind').value;const current=selection(rows,{facility,region,period});$('summary').replaceChildren();for(const row of current){const m=measure(row,kind),card=el('article');card.className='record';card.append(el('h2',row.facility),el('p',row.region+' · '+row.period+' · '+(kind==='consult'?'Referral to surgical consult':'Decision/booking to surgery')),el('p','50% served within: '+shown(m.median,row.unit)),el('p','90% served within: '+shown(m.p90,row.unit)));if(row.completed!==null)card.append(el('p','Completed cases in period: '+row.completed.toLocaleString()));if(row.waiting!==null)card.append(el('p','Cases waiting at period end: '+row.waiting.toLocaleString()));$('summary').append(card);}if(!current.length)$('summary').append(el('p','No row for this facility and reporting period. Missing data is not a zero wait.'));
-const trend=selection(rows,{facility,region}).sort((a,b)=>a.order-b.order);$('history').replaceChildren();const table=el('table'),head=table.createTHead().insertRow();for(const label of ['Source period','Region','Median (50%)','90th percentile'])head.append(el('th',label));const body=table.createTBody();for(const row of trend){const m=measure(row,kind),tr=body.insertRow();for(const value of [row.period,row.region,shown(m.median,row.unit),shown(m.p90,row.unit)])tr.append(el('td',value));}$('history').append(table);
-$('chart').replaceChildren();const chartRows=trend.slice(-16);const max=Math.max(1,...chartRows.map(r=>measure(r,kind).p90||measure(r,kind).median||0));for(const row of chartRows){const m=measure(row,kind),line=el('div');line.className='chart-row';line.append(el('span',row.period));const bars=el('div');bars.className='bars';for(const [key,label]of [['p90','90%'],['median','50%']]){const bar=el('div',label+': '+shown(m[key],row.unit));bar.className=key;if(m[key]!==null&&m[key]!==undefined)bar.style.width=Math.max(2,m[key]/max*100)+'%';else bar.classList.add('missing');bars.append(bar);}line.append(bars);$('chart').append(line);}
-const source=index.sources.find(s=>s.id===(current[0]?.source_id||trend.at(-1)?.source_id));$('definition').textContent=source?.definition||'';$('message').textContent=rows[0].procedure+' · '+trend.length+' published period rows for this facility. Source periods and measures differ between provinces; this tool does not rank provinces or estimate your wait.';$('source-date').textContent=(source?.title||'')+' · Source updated '+(source?.resource_updated||'not supplied')+' · Retrieved '+(source?.retrieved_at||'');
-const u=new URL(location.href);u.search='';for(const [k,v]of Object.entries({province:$('province').value,procedure:rows[0].procedure,facility,region,period,kind}))u.searchParams.set(k,v);window.history.replaceState(null,'',u);}
-try{[index,config]=await Promise.all([fetch('./data/index.json').then(r=>r.json()),fetch('./config.json').then(r=>r.json())]);const u=new URL(location.href),params=Object.fromEntries(u.searchParams);options('province',[['BC','British Columbia'],['NS','Nova Scotia']],params.province||config.default_province);procedures(params.procedure||config.default_procedure);await load(params);$('province').onchange=()=>{procedures($('procedure').selectedOptions[0]?.textContent);load()};$('procedure').onchange=()=>load();$('region').onchange=()=>{facilities();render()};for(const id of ['facility','period','kind'])$(id).onchange=render;$('export').onclick=()=>{const data=selection(rows,{facility:$('facility').value,region:$('region').value}),url=URL.createObjectURL(new Blob(['\ufeff'+csv(data,$('kind').value)],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='waitatlas-published-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share-status').textContent='Link copied.'}catch{$('share-status').textContent='Copy the address bar to share these selections.'}};}catch(e){$('message').textContent='The captured data could not load. The static procedure guides and official sources remain available below.';}
+import {measure, shown, selection, csv, bands, queueRows} from './model.mjs';
+const $ = id => document.getElementById(id);
+function el(tag, text) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+let index, config, rows = [], token = 0;
+const cache = new Map();
+function options(id, values, preferred) {
+  $(id).replaceChildren(...values.map(([value,label]) => new Option(label,value)));
+  if (values.some(v => v[0] === preferred)) $(id).value = preferred;
+  $(id).disabled = values.length < 2;
+}
+function procedures(preferred) {
+  const list = index.procedures.filter(p => p.province === $('province').value);
+  options('procedure',list.map(p => [p.procedure,p.procedure]),preferred);
+}
+function facilities(preferred) {
+  const whole = ['All Facilities','Provincial','All Cardiac Surgery Combined (in days)'];
+  const list = [...new Set(rows.filter(r => r.region === $('region').value).map(r => r.facility))];
+  list.sort((a,b) => Number(whole.includes(b))-Number(whole.includes(a)) || a.localeCompare(b));
+  options('facility',list.map(f => [f,f]),preferred);
+}
+function trend() {
+  return selection(rows,{facility:$('facility').value, region:$('region').value}).sort((a,b)=>a.order-b.order);
+}
+function periods(preferred) {
+  options('period',trend().reverse().map(r=>[r.period,r.period]),preferred);
+  render();
+}
+async function load(params={}) {
+  const generation = ++token;
+  const province = $('province').value, queue = province === 'QC';
+  const entry = index.procedures.find(p => p.province === province && p.procedure === $('procedure').value);
+  $('message').textContent = 'Loading the published history…';
+  $('share-status').textContent = '';
+  $('procedure-label').textContent = queue ? 'Specialty' : 'Procedure';
+  for (const id of ['region','facility','period','kind','export','share']) $(id).disabled = true;
+  for (const id of ['summary','history','chart','definition','source-date','chart-note']) $(id).replaceChildren();
+  try {
+    if (!cache.has(entry.file)) {
+      const response = await fetch('./data/procedures/'+entry.file+'.json');
+      if (!response.ok) throw Error('Missing procedure file');
+      cache.set(entry.file,await response.json());
+    }
+    if (generation !== token) return;
+    const data = cache.get(entry.file);
+    rows = queue ? queueRows(data,entry) : data;
+    const whole = ['All Health Authorities','Total'];
+    const regions = [...new Set(rows.map(r=>r.region))].sort((a,b)=>Number(whole.includes(b))-Number(whole.includes(a))||a.localeCompare(b));
+    options('region',regions.map(v=>[v,v]),params.region || (queue?'Montréal (RSS06)':undefined));
+    $('facility').parentElement.hidden = queue;
+    $('facility-label').textContent = rows[0].source_id === 'mb-cardiac' ? 'Surgery or urgency group' : 'Facility or aggregate';
+    facilities(params.facility);
+    $('kind').parentElement.hidden = province !== 'NS';
+    $('kind').disabled = province !== 'NS';
+    $('kind').value = province === 'NS' && params.kind === 'consult' ? 'consult' : 'surgery';
+    periods(params.period);
+    $('export').disabled = $('share').disabled = false;
+  } catch {
+    if (generation === token) $('message').textContent = 'This history could not load. Try another selection or open the procedure guides and official sources below.';
+  }
+}
+function render() {
+  const history = trend(), facility = $('facility').value, region = $('region').value;
+  const period = $('period').value, kind = $('kind').value;
+  const row = history.find(r=>r.period===period), province = row.province;
+  const queue = province === 'QC', mb = province === 'MB';
+  const fields = queue ? bands : [['median','Median (50%)'], ...(mb ? [] : [['p90','90th percentile']])];
+  const values = r => queue ? r : measure(r,kind);
+  const display = (r,key) => {
+    const v = values(r)[key];
+    if (queue) return v == null ? 'No published row' : v.toLocaleString('en-CA');
+    if (mb && v == null) {
+      if (r.median_raw.startsWith('N/S')) return 'No service reported';
+      if (r.median_raw.startsWith('C/V')) return 'Withheld for privacy';
+    }
+    return shown(v,r.unit);
+  };
+  $('share-status').textContent = '';
+  const card = el('article');
+  card.className = 'record';
+  card.append(el('h2',queue ? region : facility),el('p',(queue?'Cases still waiting':region)+' · '+period));
+  if (!queue) card.append(el('p',kind === 'consult' ? 'Referral to surgical consult' : 'Surgery wait'));
+  for (const [key,label] of fields) card.append(el('p',label+' · '+display(row,key)));
+  if (row.completed != null) card.append(el('p','Completed cases · '+row.completed.toLocaleString()));
+  if (row.waiting != null) card.append(el('p','Waiting at period end · '+row.waiting.toLocaleString()));
+  $('summary').replaceChildren(card);
+  const table = el('table'), head = table.createTHead().insertRow();
+  for (const label of ['Source period',...fields.map(f=>f[1])]) head.append(el('th',label));
+  const body = table.createTBody();
+  for (const r of history.slice().reverse()) {
+    const tr = body.insertRow();
+    tr.append(el('th',r.period),...fields.map(([key])=>el('td',display(r,key))));
+  }
+  $('history').replaceChildren(table);
+  const recent = history.slice(-16);
+  const max = Math.max(1,...recent.flatMap(r=>fields.map(([key])=>values(r)[key] ?? 0)));
+  $('chart-note').textContent = (queue ? 'Cases still waiting in each time band.' :
+    mb ? 'Monthly median waits.' : 'The median is the midpoint. Nine in ten waits were at or below the 90th percentile.') +
+    ' Showing the latest '+recent.length+' available periods. Missing values have no bar.';
+  $('chart').replaceChildren();
+  for (const r of recent) {
+    const line = el('div'), bars = el('div');
+    line.className = 'chart-row';
+    bars.className = 'bars';
+    line.append(el('span',r.period),bars);
+    for (const [key,label] of fields) {
+      const v = values(r)[key], bar = el('div',label+' · '+display(r,key));
+      bar.className = key;
+      if (v > 0) bar.style.setProperty('--width',100*v/max+'%');
+      else bar.classList.add('missing');
+      bars.append(bar);
+    }
+    $('chart').append(line);
+  }
+  const source = index.sources.find(s=>s.id===row.source_id);
+  $('definition').textContent = source.definition;
+  $('message').textContent = row.procedure+' · '+history.length+' published period'+(history.length===1?'':'s')+' · latest '+history.at(-1).period;
+  const link = el('a',source.title);
+  link.href = source.page;
+  $('source-date').replaceChildren(link,' · Retrieved '+source.retrieved_at.slice(0,10)+(source.resource_updated?' · Source updated '+source.resource_updated.slice(0,10):''));
+  const u = new URL(location.href);
+  u.search = new URLSearchParams({province,procedure:row.procedure,region,period,...(queue?{}:{facility,kind})});
+  window.history.replaceState(null,'',u);
+}
+try {
+  [index,config] = await Promise.all(['./data/index.json','./config.json'].map(path=>fetch(path).then(r=>r.json())));
+  const params = Object.fromEntries(new URL(location.href).searchParams);
+  options('province',Object.entries(config.provinces).filter(([code])=>index.procedures.some(p=>p.province===code)),params.province||config.default_province);
+  procedures(params.procedure||config.default_procedure);
+  $('province').onchange = () => { procedures($('procedure').value); load(); };
+  $('procedure').onchange = () => load();
+  $('region').onchange = () => { facilities(); periods(); };
+  $('facility').onchange = () => periods();
+  for (const id of ['period','kind']) $(id).onchange = render;
+  $('export').onclick = () => {
+    const url = URL.createObjectURL(new Blob(['\ufeff'+csv(trend(),$('kind').value)],{type:'text/csv;charset=utf-8'}));
+    const a = el('a'); a.href=url; a.download='waitatlas-published-history.csv'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  $('share').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); $('share-status').textContent='Link copied.'; }
+    catch { $('share-status').textContent='Copy the address bar to share these selections.'; }
+  };
+  await load(params);
+} catch {
+  $('message').textContent = 'The captured data could not load. The procedure guides and official sources remain available below.';
+}

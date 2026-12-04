@@ -33,6 +33,18 @@
     [
       "NS",
       "Gallbladder Surgery"
+    ],
+    [
+      "MB",
+      "Cataract Surgery"
+    ],
+    [
+      "MB",
+      "Hip Replacement"
+    ],
+    [
+      "MB",
+      "Knee Replacement"
     ]
   ],
   "related": [
@@ -48,5 +60,11 @@
       "title": "Care Home Atlas",
       "url": "https://coolcode.ca/carehomeatlas/"
     }
-  ]
+  ],
+  "provinces": {
+    "BC": "British Columbia",
+    "MB": "Manitoba",
+    "NS": "Nova Scotia",
+    "QC": "Québec"
+  }
 }

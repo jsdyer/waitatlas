@@ -1,6 +1,7 @@
 """Collect openly licensed provincial aggregates. No patient-level data or CIHI reuse."""
 from pathlib import Path
 from datetime import datetime,timezone
+from provinces import collect,SPECIALTIES
 import argparse,csv,io,json,hashlib,re,urllib.request,zipfile,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 BC='https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-surgical-wait-times'
@@ -73,6 +74,9 @@ def main(cache=None):
     raw=(cache/'ns-waits.csv').read_bytes()if cache else fetch(NS);meta=json.loads((cache/'ns-waits-meta').read_bytes()if cache else fetch(NS_META));rows,excluded=ns_rows(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
     if len(rows)<100:raise ValueError('NS capture unexpectedly small')
     records.extend(rows);sources.append({'id':'ns','title':'Nova Scotia Surgical Wait Times','url':NS,'page':'https://data.novascotia.ca/Health-and-Wellness/Surgical-Wait-Times/wu5w-qxki','resource_updated':datetime.fromtimestamp(meta['rowsUpdatedAt'],timezone.utc).isoformat(),'retrieved_at':now,'sha256':hashlib.sha256(raw).hexdigest(),'licence':'Open Government Licence – Nova Scotia','rows':len(rows),'coverage':meta['metadata']['custom_fields']['Detailed Metadata'].get('Time Period Coverage'),'excluded_rolling_or_provider_rows':excluded,'definition':'Days from decision to surgery, excluding emergencies and patient-unavailable days. Consult waits are a separate referral-to-consult measure for patients who needed surgery. Rolling/provider rows are excluded from this dated facility trend explorer.'})
+    added,extra,matrix=collect(lambda url,name:(cache/name).read_bytes() if cache else fetch(url),now)
+    records.extend(added)
+    sources.extend(extra)
     groups={};keys=set()
     for row in records:
         key=tuple(row[k]for k in ['province','procedure','facility','region','period'])
@@ -81,8 +85,12 @@ def main(cache=None):
     out=ROOT/'web/data';out.mkdir(exist_ok=True);folder=out/'procedures';folder.mkdir(exist_ok=True);index=[]
     for (province,procedure),rows in sorted(groups.items()):
         key=hashlib.sha256((province+'|'+procedure).encode()).hexdigest()[:20];rows.sort(key=lambda r:(r['order'],r['facility'],r['region']));(folder/(key+'.json')).write_text('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':'))for r in rows)+'\n]\n');index.append({'province':province,'procedure':procedure,'file':key,'rows':len(rows),'latest_period':max(rows,key=lambda r:r['order'])['period']})
-    status={'schema':1,'checked_at':now,'record_count':len(records),'procedure_count':len(index),'sources':sources,'procedures':index}
-    (out/'index.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n');(out/'status.json').write_text(json.dumps({k:v for k,v in status.items()if k!='procedures'},ensure_ascii=False,indent=2)+'\n');print(len(records),'dated facility/province rows;',len(index),'province/procedure series')
+    (folder/'quebec.json').write_text('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in matrix)+'\n]\n')
+    for column,procedure in enumerate(SPECIALTIES.values()):
+        index.append(dict(province='QC',procedure=procedure,file='quebec',column=column,rows=len(matrix),latest_period=matrix[-1][0]))
+    count=sum(item['rows'] for item in index)
+    status={'schema':2,'checked_at':now,'record_count':count,'procedure_count':len(index),'sources':sources,'procedures':index}
+    (out/'index.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n');(out/'status.json').write_text(json.dumps({k:v for k,v in status.items()if k!='procedures'},ensure_ascii=False,indent=2)+'\n');print(count,'dated series rows;',len(index),'province/procedure series')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--source-cache',type=Path);args=parser.parse_args();main(args.source_cache)

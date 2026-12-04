@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import shutil,tempfile,threading
+import os,shutil,tempfile,threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -13,7 +13,7 @@ def main():
         shutil.copytree(ROOT/'dist',Path(temp)/'waitatlas');server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=temp));threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright()as p:
-                browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('**/assets/tool-metrics.js',lambda r:r.fulfill(status=200,body=''))
+                browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('**/assets/tool-metrics.js',lambda r:r.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/waitatlas/');page.wait_for_function("document.querySelector('#message').textContent.includes('published period')")
                 assert page.locator('#region').input_value()=='All Health Authorities';assert page.locator('#summary article').count()==1;assert 'weeks' in page.locator('#summary').inner_text();assert page.locator('#kind').is_disabled()
                 page.locator('#province').select_option('NS');page.wait_for_function("document.querySelector('#province').value==='NS' && !document.querySelector('#kind').disabled")
@@ -21,6 +21,33 @@ def main():
                 page.reload();page.wait_for_function("document.querySelector('#message').textContent.includes('published period')");assert page.locator('#kind').input_value()=='consult'
                 with page.expect_download()as download:page.locator('#export').click()
                 assert download.value.suggested_filename.endswith('.csv')
-                page.screenshot(path=str(screenshots/'desktop.png'),full_page=True);page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(screenshots/'mobile.png'),full_page=True);assert not errors,errors;browser.close()
+                page.screenshot(path=str(screenshots/'desktop.png'),full_page=True);page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(screenshots/'mobile.png'),full_page=True);page.set_viewport_size({'width':320,'height':780})
+                page.select_option('#province','MB')
+                page.wait_for_function("document.querySelector('#summary').textContent.includes('weeks')")
+                assert page.locator('#kind').is_hidden()
+                assert '90th' not in page.inner_text('#summary')
+                page.select_option('#procedure','Hip Replacement')
+                page.wait_for_function("document.querySelector('#facility').value==='Provincial'")
+                assert 'weeks' in page.inner_text('#summary')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.select_option('#province','QC')
+                page.wait_for_function("document.querySelector('#summary').textContent.includes('Cases still waiting')")
+                page.select_option('#procedure','Orthopaedic surgery')
+                page.wait_for_function("document.querySelector('#message').textContent.includes('Orthopaedic surgery')")
+                assert 'Over 1 year' in page.inner_text('#summary')
+                assert page.locator('#facility').is_hidden()
+                assert 'median' not in page.inner_text('#summary').lower()
+                page.select_option('#region','Outaouais (RSS07)')
+                page.select_option('#period',index=1)
+                result=page.inner_text('#summary')
+                page.reload()
+                page.wait_for_function("document.querySelector('#message').textContent.includes('Orthopaedic surgery')")
+                assert page.inner_text('#summary')==result
+                with page.expect_download() as export:page.click('#export')
+                assert 'waiting_over_1_year' in export.value.path().read_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.screenshot(path=str(screenshots/'quebec.png'))
+                assert not errors,errors
+                browser.close()
         finally:server.shutdown()
 if __name__=='__main__':main()

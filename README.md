@@ -3,13 +3,19 @@
 [Explore published surgical waits](https://coolcode.ca/waitatlas/).
 
 <!-- coolcode:guide -->
-Start with BC cataract surgery, then choose another procedure, facility and reporting period. Read the median and 90th percentile with the source’s units and definition; open all periods, export the selected facility history or copy a selection link. BC fiscal quarters and Nova Scotia source periods remain distinct. Consult and surgery waits are separate and must not be added into a personal estimate. Missing/suppressed values are never treated as zero. Eight procedure guides publish actual captured results with sources and CSV downloads.
+Try cataract surgery in Manitoba and change hospitals to see monthly median waits in weeks. In Québec, select Montréal and a specialty to see how many cases were still waiting after a year. BC publishes quarterly results. Nova Scotia separates consult and surgery waits. Export the selected history or copy a link to a specific period. Sources use different measures and cannot predict an appointment.
 <!-- /coolcode:guide -->
 
 ## Sources and scope
 
 - [BC Surgical Wait Times](https://catalogue.data.gov.bc.ca/dataset/bc-surgical-wait-times), Open Government Licence – British Columbia. Both historical and interim quarterly files are imported. Source units are weeks. Fiscal quarters begin in April. Counts below five and associated waits may be suppressed. Province, authority and facility rows overlap: do not sum them or average their percentiles.
-- [Nova Scotia Surgical Wait Times](https://data.novascotia.ca/Health-and-Wellness/Surgical-Wait-Times/wu5w-qxki), Open Government Licence – Nova Scotia. Source units are days. Only dated quarterly facility/province rows are imported; provider and rolling-period rows are excluded with counts in metadata. The current captured open-data edition ends in 2025 Q2; a recent fetch does not make that edition current. [The live provincial website](https://waittimes.novascotia.ca/) can have newer results. [Definitions](https://waittimes.novascotia.ca/understand-numbers) distinguish referral-to-consult from decision-to-surgery waits.
+- [Nova Scotia Surgical Wait Times](https://data.novascotia.ca/Health-and-Wellness/Surgical-Wait-Times/wu5w-qxki), Open Government Licence – Nova Scotia. Source units are days. Only dated quarterly facility/province rows are imported; provider and rolling-period rows are excluded with counts in metadata. Read the latest period in the explorer to check coverage. [The live provincial website](https://waittimes.novascotia.ca/) can have newer results. [Definitions](https://waittimes.novascotia.ca/understand-numbers) distinguish referral-to-consult from decision-to-surgery waits.
+
+- [Manitoba Health](https://www.gov.mb.ca/health/waittime/surgical/) publishes rolling monthly workbooks. Wait Atlas reads the median sections for cataract surgery, hip and knee replacements and revisions, the combined joint series, and cardiac surgery. Cardiac waits use days and urgency groups. The other sheets use weeks. N/S and C/V stay missing. Contains information from the Government of Manitoba, licensed under the [OpenMB Information and Data Use License](https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf) (Manitoba.ca/OpenMB).
+- [Québec MSSS, SIMASS](https://www.donneesquebec.ca/recherche/dataset/chirurgies-portrait-de-la-liste-d-attente), *Chirurgies – Portrait de la liste d’attente*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CoolCode translates labels and groups counts by region, specialty and financial period. The same pending case can appear repeatedly. The published total overlaps specialties. Absent bands stay blank. No median is inferred. Dates retain the source’s 13-period fiscal calendar. The publisher warns its catalogue update date may be unreliable, so read the reporting period.
+- Other provinces have links to their own reports. Their figures are outside this capture.
+
+The row count covers one result per location or group, procedure or specialty, and period. For Québec this includes the published all-specialties series. Counts describe records and cannot be added as patient totals.
 
 Capture timestamps, publisher resource timestamps, reporting periods, definitions and source hashes are separate. The main screen displays historical aggregates; it cannot forecast an individual's wait, appointment availability or clinical urgency. There is no patient data.
 
@@ -19,9 +25,9 @@ Capture timestamps, publisher resource timestamps, reporting periods, definition
 
 ## Expand or customize
 
-Edit `web/config.json` to change the default province/procedure, related tools and source-backed guide selections. All procedures and facilities in the captures remain selectable beyond the eight guide presets. Add a guide such as `["BC", "Hip Replacement"]` using the exact source procedure label, then run the offline build. A missing configured guide fails validation instead of producing an empty search page.
+Edit `web/config.json` to change the default province/procedure, related tools and source-backed guide selections. All procedures and facilities in the captures remain selectable beyond the guide presets. For percentile reports, add a guide such as `["MB", "Hip replacement revision"]` using the exact source procedure label, then run the offline build. A missing configured guide fails validation instead of producing an empty search page.
 
-`scripts/refresh.py` resolves BC’s current quarterly resources from its catalogue and reads the official Nova Scotia CSV. It validates columns, periods, counts and duplicate compound keys. The compact index lists each province/procedure file; requests load only the selected procedure. Earlier captures remain available through Git history. Source changes must be reviewed instead of silently mapped into a new meaning.
+`scripts/refresh.py` resolves BC’s current quarterly resources from its catalogue and reads the official Nova Scotia CSV. It validates columns, periods, counts and duplicate compound keys. The compact index lists each series. Manitoba workbook and sheet choices live in `scripts/provinces.py`. Québec series share one compact matrix with columns in the configured specialty order and three wait bands. Add a province label to `web/config.json` when extending coverage. Earlier captures remain available through Git history. Source changes must be reviewed instead of silently mapped into a new meaning.
 
 ## Refresh, verify and publish
 

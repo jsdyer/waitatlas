@@ -2,7 +2,7 @@ name: Refresh public dataset
 on:
   push:
     branches: [main]
-    paths: ['scripts/refresh.py', '.github/workflows/refresh.yml']
+    paths: ['scripts/refresh.py', 'scripts/provinces.py', '.github/workflows/refresh.yml']
   schedule:
     - cron: '17 11 5 * *'
   workflow_dispatch:
