@@ -10,6 +10,10 @@ def source_html(s):
     if s.get('licence_url'):
         licence='<a href="'+h(s['licence_url'])+'">'+licence+'</a>'
     notice='<p class="notice">'+h(s['warning'])+'</p>' if s.get('warning') else ''
+    check=s.get('independent_check')
+    if check and check['sha256']==s['sha256']:
+        stamp=check['at'][:16].replace('T',' ')
+        notice+='<p>A separate ministry download on '+h(stamp)+' UTC matched the saved file and all queue results through '+h(check['through'])+'.</p>'
     report='' if s['url']==s['page'] else ' · <a href="'+h(s['url'])+'">Source download</a>'
     return '<article class="source"><h3>'+h(s['title'])+'</h3>'+notice+'<p>'+h(s['definition'])+'</p><p>Source updated '+h(s.get('resource_updated')or'not supplied')+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><p>'+licence+'</p><a href="'+h(s['page'])+'">Official source</a>'+report+'</article>'
 

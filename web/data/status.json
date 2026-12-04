@@ -120,7 +120,13 @@
       "checked_at": "2026-12-04T14:09:09.398967+00:00",
       "attempted_at": "2026-12-04T14:43:46.467322+00:00",
       "retained": true,
-      "warning": "The Québec ministry download returned HTTP 403. The provincial mirror omits previously published data and ends at 2026/27 P04. Showing the saved Québec edition through 2026/27 P08, retrieved 2026-12-04."
+      "warning": "The Québec ministry download returned HTTP 403. The provincial mirror omits previously published data and ends at 2026/27 P04. Showing the saved Québec edition through 2026/27 P08, retrieved 2026-12-04.",
+      "independent_check": {
+        "at": "2026-12-04T14:46:08.908820+00:00",
+        "sha256": "1cd914e1187d228e626a295fd5905ccd1751bf3f21c91786f1e11e73e2be26a9",
+        "through": "2026/27 P08",
+        "url": "https://www.msss.gouv.qc.ca/professionnels/statistiques/documents/chirurgie/Chirurgie_ListeAttente.csv"
+      }
     },
     {
       "title": "New Brunswick Surgical Access Registry",

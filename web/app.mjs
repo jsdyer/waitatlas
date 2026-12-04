@@ -132,6 +132,11 @@ function render() {
     note.className = 'notice';
     $('message').append(note);
   }
+  const check = source.independent_check;
+  if (check && check.sha256 === source.sha256) {
+    const stamp = check.at.slice(0,16).replace('T',' ');
+    $('message').append(el('p','A separate ministry download on '+stamp+' UTC matched the saved file and all queue results through '+check.through+'.'));
+  }
   const link = el('a',source.title);
   link.href = source.page;
   $('source-date').replaceChildren(link,' · Retrieved '+(row.retrieved_at || source.retrieved_at).slice(0,10)+(source.resource_updated?' · Source updated '+source.resource_updated.slice(0,10):''));

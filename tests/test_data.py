@@ -76,3 +76,18 @@ class RetentionTests(unittest.TestCase):
         self.assertIsNone(new[0][2][list(SPECIALTIES).index('Urologie')])
         old=[['2026/27 P08',new[0][1],[0]*len(SPECIALTIES),None,None]]
         self.assertFalse(preserves_coverage(new,old))
+
+
+class IndependentCheckTests(unittest.TestCase):
+    def test_separate_check_requires_both_exact_file_and_matching_published_rows(self):
+        import hashlib
+        from unittest.mock import patch
+        from verify_quebec import receipt
+        source=dict(sha256=hashlib.sha256(b'file').hexdigest(),retained=True,warning='runner failed')
+        with patch('verify_quebec.qc_rows',return_value=[['period',1]]):
+            check=receipt(b'file',source,[['period',1]],'now')
+            self.assertEqual(check['through'],'period')
+            self.assertTrue(source['retained'])
+            self.assertEqual(source['warning'],'runner failed')
+            with self.assertRaises(ValueError):receipt(b'other',source,[['period',1]],'now')
+            with self.assertRaises(ValueError):receipt(b'file',source,[['period',2]],'now')
