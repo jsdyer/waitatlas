@@ -50,7 +50,8 @@ async function load(params={}) {
     const whole = ['All Health Authorities','Total'];
     const regions = [...new Set(rows.map(r=>r.region))].sort((a,b)=>Number(whole.includes(b))-Number(whole.includes(a))||a.localeCompare(b));
     options('region',regions.map(v=>[v,v]),params.region || (queue?'Montréal (RSS06)':undefined));
-    $('facility').parentElement.hidden = queue;
+    $('facility').parentElement.hidden = queue || province === 'NB' || province === 'NL';
+    $('region').parentElement.hidden = province === 'NB';
     $('facility-label').textContent = rows[0].source_id === 'mb-cardiac' ? 'Surgery or urgency group' : 'Facility or aggregate';
     facilities(params.facility);
     $('kind').parentElement.hidden = province !== 'NS';
@@ -81,11 +82,18 @@ function render() {
   $('share-status').textContent = '';
   const card = el('article');
   card.className = 'record';
-  card.append(el('h2',queue ? region : facility),el('p',(queue?'Cases still waiting':region)+' · '+period));
+  const where = province === 'NB' ? 'New Brunswick' : queue || province === 'NL' ? region : facility;
+  const scope = queue ? 'Cases still waiting' : province === 'NL' ? 'Historical zone report' : province === 'NB' ? 'Province-wide' : region;
+  card.append(el('h2',where),el('p',scope+' · '+period));
   if (!queue) card.append(el('p',kind === 'consult' ? 'Referral to surgical consult' : 'Surgery wait'));
   for (const [key,label] of fields) card.append(el('p',label+' · '+display(row,key)));
   if (row.completed != null) card.append(el('p','Completed cases · '+row.completed.toLocaleString()));
   if (row.waiting != null) card.append(el('p','Waiting at period end · '+row.waiting.toLocaleString()));
+  if (row.report) {
+    const report = el('a',province === 'NB' ? 'See the latest hospital breakdown in New Brunswick' : 'Read this quarter’s provincial report');
+    report.href = row.report;
+    card.append(report);
+  }
   $('summary').replaceChildren(card);
   const table = el('table'), head = table.createTHead().insertRow();
   for (const label of ['Source period',...fields.map(f=>f[1])]) head.append(el('th',label));
@@ -99,7 +107,8 @@ function render() {
   const max = Math.max(1,...recent.flatMap(r=>fields.map(([key])=>values(r)[key] ?? 0)));
   $('chart-note').textContent = (queue ? 'Cases still waiting in each time band.' :
     mb ? 'Monthly median waits.' : 'The median is the midpoint. Nine in ten waits were at or below the 90th percentile.') +
-    ' Showing the latest '+recent.length+' available periods. Missing values have no bar.';
+    (recent.length === 1 ? ' One period is available.' : ' Showing the latest '+recent.length+' available periods.')+
+    ' Missing values have no bar.';
   $('chart').replaceChildren();
   for (const r of recent) {
     const line = el('div'), bars = el('div');
@@ -125,7 +134,7 @@ function render() {
   }
   const link = el('a',source.title);
   link.href = source.page;
-  $('source-date').replaceChildren(link,' · Retrieved '+source.retrieved_at.slice(0,10)+(source.resource_updated?' · Source updated '+source.resource_updated.slice(0,10):''));
+  $('source-date').replaceChildren(link,' · Retrieved '+(row.retrieved_at || source.retrieved_at).slice(0,10)+(source.resource_updated?' · Source updated '+source.resource_updated.slice(0,10):''));
   const u = new URL(location.href);
   u.search = new URLSearchParams({province,procedure:row.procedure,region,period,...(queue?{}:{facility,kind})});
   window.history.replaceState(null,'',u);

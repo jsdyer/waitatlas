@@ -45,6 +45,30 @@
     [
       "MB",
       "Knee Replacement"
+    ],
+    [
+      "NB",
+      "Cataract Surgery"
+    ],
+    [
+      "NB",
+      "Hip Replacement"
+    ],
+    [
+      "NB",
+      "Knee Replacement"
+    ],
+    [
+      "NL",
+      "Cataract Surgery (first eye)"
+    ],
+    [
+      "NL",
+      "Hip Replacement"
+    ],
+    [
+      "NL",
+      "Knee Replacement"
     ]
   ],
   "related": [
@@ -64,6 +88,8 @@
   "provinces": {
     "BC": "British Columbia",
     "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
     "NS": "Nova Scotia",
     "QC": "Québec"
   }

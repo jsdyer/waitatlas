@@ -1,7 +1,7 @@
 {
   "id": "waitatlas",
   "title": "Wait Atlas",
-  "description": "Look up surgical waits in BC, Manitoba and Nova Scotia, or see how many cases are waiting by specialty and region in Québec.",
+  "description": "Explore published surgery waits in BC, Manitoba, New Brunswick and Nova Scotia, historical Newfoundland and Labrador zone reports, and Québec waiting lists.",
   "category": "places",
   "tags": [
     "health",
@@ -11,7 +11,9 @@
     "Nova Scotia",
     "Manitoba",
     "Québec",
-    "waiting lists"
+    "waiting lists",
+    "New Brunswick",
+    "Newfoundland and Labrador"
   ],
   "icon": "activity",
   "url": "/waitatlas/",
@@ -21,6 +23,6 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Monthly source checks; source reporting periods vary",
-    "detail": "Provincial reports give historical surgery waits for BC, Manitoba and Nova Scotia. Québec reports counts by time already waiting. Definitions and reporting periods vary."
+    "detail": "Provincial sources report completed waits in five provinces, including historical Newfoundland and Labrador figures. Québec reports cases still waiting. Periods and definitions vary."
   }
 }

@@ -1,6 +1,7 @@
-"""Collect openly licensed provincial aggregates. No patient-level data or CIHI reuse."""
+"""Collect selected public provincial aggregates. No patient-level data or CIHI reuse."""
 from pathlib import Path
 from datetime import datetime,timezone
+import atlantic
 from provinces import collect,SPECIALTIES
 import argparse,csv,io,json,hashlib,re,urllib.request,zipfile,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
@@ -75,6 +76,7 @@ def main(cache=None):
     if len(rows)<100:raise ValueError('NS capture unexpectedly small')
     records.extend(rows);sources.append({'id':'ns','title':'Nova Scotia Surgical Wait Times','url':NS,'page':'https://data.novascotia.ca/Health-and-Wellness/Surgical-Wait-Times/wu5w-qxki','resource_updated':datetime.fromtimestamp(meta['rowsUpdatedAt'],timezone.utc).isoformat(),'retrieved_at':now,'sha256':hashlib.sha256(raw).hexdigest(),'licence':'Open Government Licence – Nova Scotia','rows':len(rows),'coverage':meta['metadata']['custom_fields']['Detailed Metadata'].get('Time Period Coverage'),'excluded_rolling_or_provider_rows':excluded,'definition':'Days from decision to surgery, excluding emergencies and patient-unavailable days. Consult waits are a separate referral-to-consult measure for patients who needed surgery. Rolling/provider rows are excluded from this dated facility trend explorer.'})
     out=ROOT/'web/data'
+    saved={}
     previous=None
     if (out/'index.json').exists():
         saved=json.loads((out/'index.json').read_text())
@@ -88,6 +90,24 @@ def main(cache=None):
         source.update(checked_at=source['retrieved_at'],attempted_at=now)
         source.setdefault('retained',False)
         source.setdefault('warning',None)
+    add_atlantic(out,saved,records,sources,lambda url,name:(cache/name).read_bytes() if cache else fetch(url),now)
+    publish(out,records,sources,matrix,now)
+
+def add_atlantic(out,saved,records,sources,get,now):
+    for code in atlantic.INFO:
+        source=next((s for s in saved.get('sources',[]) if s['id']==code),None)
+        prior=None
+        if source:
+            old=[]
+            for entry in saved['procedures']:
+                if entry['province']==code.upper():
+                    old.extend(json.loads((out/'procedures'/(entry['file']+'.json')).read_text()))
+            prior=(source,old)
+        updated,rows=atlantic.capture(code,get,now,prior)
+        sources.append(updated)
+        records.extend(rows)
+
+def publish(out,records,sources,matrix,now):
     groups={};keys=set()
     for row in records:
         key=tuple(row[k]for k in ['province','procedure','facility','region','period'])

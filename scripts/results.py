@@ -10,14 +10,26 @@ def source_html(s):
     if s.get('licence_url'):
         licence='<a href="'+h(s['licence_url'])+'">'+licence+'</a>'
     notice='<p class="notice">'+h(s['warning'])+'</p>' if s.get('warning') else ''
-    return '<article class="source"><h3>'+h(s['title'])+'</h3>'+notice+'<p>'+h(s['definition'])+'</p><p>Source updated '+h(s.get('resource_updated')or'not supplied')+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><p>'+licence+'</p><a href="'+h(s['page'])+'">Official source</a> · <a href="'+h(s['url'])+'">Source download</a></article>'
+    report='' if s['url']==s['page'] else ' · <a href="'+h(s['url'])+'">Source download</a>'
+    return '<article class="source"><h3>'+h(s['title'])+'</h3>'+notice+'<p>'+h(s['definition'])+'</p><p>Source updated '+h(s.get('resource_updated')or'not supplied')+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><p>'+licence+'</p><a href="'+h(s['page'])+'">Official source</a>'+report+'</article>'
 
 def fields(province):
     return [('median','Median')] + ([] if province=='MB' else [('p90','90th percentile')])
 
 def card(row):
     waits=''.join('<p>'+label+' · '+h(value(row[key],row['unit']))+'</p>' for key,label in fields(row['province']))
-    return '<article class="record"><h3>'+h(row['facility'])+'</h3><p>'+h(row['region']+' · '+row['period'])+'</p>'+waits+'</article>'
+    heading=row['facility']
+    scope=row['region']
+    if row['province']=='NL':
+        heading,scope=scope,'Historical zone report'
+    if row['province']=='NB':
+        heading,scope='New Brunswick','Province-wide'
+    if row.get('completed') is not None:
+        waits+='<p>Completed cases · '+str(int(row['completed']))+'</p>'
+    if row.get('report'):
+        label='Latest hospital breakdown' if row['province']=='NB' else 'Official quarterly report'
+        waits+='<a href="'+h(row['report'])+'">'+label+'</a>'
+    return '<article class="record"><h3>'+h(heading)+'</h3><p>'+h(scope+' · '+row['period'])+'</p>'+waits+'</article>'
 
 def history_table(timeline,province):
     if not timeline:
@@ -39,8 +51,23 @@ def generate(stage,tool):
         title=procedure+' wait times in '+config['provinces'][province];url='https://coolcode.ca'+tool['url']+'procedures/'+route+'/'
         if province==config['default_province']and procedure==config['default_procedure']:initial=''.join(card(r)for r in whole)
         timeline=[r for r in rows if r['facility']in ['All Facilities','Provincial']and r['region']in ['All Health Authorities','Total']];timeline.sort(key=lambda r:r['order'],reverse=True)
-        body='<h1>'+h(title)+'</h1><p>Latest period in this source capture: '+h(current_period)+'. '+str(len(current))+' published facility/authority rows in that period, with '+str(len(timeline))+' provincial historical periods.</p><p class="notice">These records describe past waits. Your appointment can differ. Missing values may be suppressed or unavailable and are not zero. Provincial, regional and facility rows overlap and must not be added together.</p><div class="actions"><a href="../../?'+h(urlencode({'province':province,'procedure':procedure}))+'#search">Explore all facilities and periods</a><a href="history.csv">Download the captured history</a></div><h2>Latest source results</h2><div class="results">'+''.join(card(r)for r in current)+'</div><h2>Provincial history</h2>'+history_table(timeline,province)+'<h2>Source definitions and dates</h2>'+''.join(source_html(sources[k])for k in sorted({r['source_id']for r in rows}))+related
-        page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Wait Atlas</title><meta name="description" content="'+h('Published '+procedure.lower()+' waits, reporting periods, facility results and historical source data for '+province,quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Wait Atlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main></body></html>'
+        if province=='NL':
+            title=procedure+' wait times in Newfoundland and Labrador (historical)'
+        explorer='../../?'+urlencode({'province':province,'procedure':procedure})+'#search'
+        history='<h2>Provincial history</h2>'+history_table(timeline,province)
+        if province=='NL':
+            history='<p>The province reports separate zones here. Choose a zone in the explorer to see its history.</p>'
+        body=(
+            '<h1>'+h(title)+'</h1><p>Latest period in this capture · '+h(current_period)+'</p>'
+            '<p class="notice">These records describe past waits. Your appointment can differ. '
+            'Missing values may be suppressed or unavailable. Provincial, regional and facility results overlap.</p>'
+            '<div class="actions"><a href="'+h(explorer)+'">Explore locations and periods</a>'
+            '<a href="history.csv">Download the captured history</a></div>'
+            '<h2>Latest source results</h2><div class="results">'+''.join(card(r) for r in current)+'</div>'
+            +history+'<h2>Source definitions and dates</h2>'
+            +''.join(source_html(sources[k]) for k in sorted({r['source_id'] for r in rows}))+related
+        )
+        page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Wait Atlas</title><meta name="description" content="'+h(title+'. '+('Zone results from ' if province=='NL' else 'Published results from ')+current_period+' with reporting dates and official sources.',quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Wait Atlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main></body></html>'
         (folder/'index.html').write_text(page);links.append('<li><a href="./procedures/'+route+'/">'+h(title)+'</a> · '+h(current_period)+'</li>');urls.append(url)
         out=io.StringIO();columns=list(rows[0]);writer=csv.DictWriter(out,fieldnames=columns);writer.writeheader()
         for r in rows:writer.writerow({k:("'"+str(v)if re.match(r'^\s*[=+@-]',str(v))else v)for k,v in r.items()})

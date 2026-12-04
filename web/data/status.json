@@ -2,8 +2,8 @@
   "schema": 2,
   "retained_sources": [],
   "checked_at": "2026-12-04T14:09:09.398967+00:00",
-  "record_count": 226049,
-  "procedure_count": 233,
+  "record_count": 226093,
+  "procedure_count": 244,
   "sources": [
     {
       "id": "bc-historical",
@@ -119,6 +119,60 @@
       "attempted_at": "2026-12-04T14:09:09.398967+00:00",
       "retained": false,
       "warning": null
+    },
+    {
+      "title": "New Brunswick Surgical Access Registry",
+      "page": "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx",
+      "url": "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx",
+      "licence": "Selected figures from the Government of New Brunswick. Crown copyright.",
+      "licence_url": "https://www.gnb.ca/en/admin/disclaimer.html",
+      "definition": "Province-wide days from being ready and agreeing to surgery until completion. Emergency procedures and days unavailable are excluded. The provincial link opens the latest hospital breakdown, which may cover a later quarter.",
+      "id": "nb",
+      "rows": 8,
+      "retrieved_at": "2026-12-04T14:42:09.475992+00:00",
+      "checked_at": "2026-12-04T14:42:09.475992+00:00",
+      "attempted_at": "2026-12-04T14:42:09.475992+00:00",
+      "retained": false,
+      "warning": null,
+      "report_hashes": {
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=8&tab=0": "15e7f1091c16ac489a2f66fc426556df67866749e16cdde2f6fcf17497cce149",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=9&tab=0": "add863f0ef2d3f299ab341757f03a263447bab04c1ac7cf0d69a2be53a52f56c",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=10&tab=0": "0c273333dbec07b619940492fea2845acba5bc5a130cc6fa5d3258e52a873b4c",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=11&tab=0": "89cff84328dfacfe78e376dc80111380f18d7c45b0db61e5f3e2905a2a386d65",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=15&tab=0": "6f3cfb4fd94eb5a514aeac2a4ccf543a1e6a38e7af656a6726114d8a1c6e2139",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=18&tab=0": "10aa15fac3e87844894cbb5214afe55c4b0c9accf84385d0a2f4103aeb84d8b4",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=19&tab=0": "16b69a3efe374d29078f58bf316888bb2c679eb6cf267459f7457f686b32a102",
+        "https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=21&tab=0": "900bde0c695d011b1bc02bfc6c03d394c5341872fce674024639cb6a1cd7ad8e"
+      },
+      "sha256": "971c88f00d1a75a4369dc29c74979b097d8506d39e56b485606d08506e4cd08d"
+    },
+    {
+      "title": "Newfoundland and Labrador historical zone reports",
+      "page": "https://www.gov.nl.ca/hcs/wait-times/data/",
+      "url": "https://www.gov.nl.ca/hcs/wait-times/data/",
+      "licence": "Government of Newfoundland and Labrador, Health and Community Services. Provincial terms apply.",
+      "licence_url": "https://www.gov.nl.ca/disclaimer/",
+      "definition": "Historical zone results in days from the decision to proceed until surgery. Cataract counts cover first eyes only. Eastern coverage varies by procedure. Fiscal years start in April. Some quarters are absent. Small numbers can make the percentiles fluctuate.",
+      "id": "nl",
+      "rows": 36,
+      "retrieved_at": "2026-12-04T14:42:09.475992+00:00",
+      "checked_at": "2026-12-04T14:42:09.475992+00:00",
+      "attempted_at": "2026-12-04T14:42:09.475992+00:00",
+      "retained": false,
+      "warning": null,
+      "report_hashes": {
+        "https://www.gov.nl.ca/hcs/wait-times/data/": "747974bb7e51ca0a5b7225d2bc870895800506d4bfa43e520b9d0db693f63053",
+        "https://www.gov.nl.ca/hcs/wait-times/2023-2024/q1/cataract-surgery/": "d40214d7145e8c12f81de305071aedbd5326ff89f283d79d20b4c034f0d9f1ee",
+        "https://www.gov.nl.ca/hcs/wait-times/2023-2024/q1/total-hip-replacement-surgery/": "f7671486186a59515e64585b990212e5c6c299b15c49f61fd975dc5199363a38",
+        "https://www.gov.nl.ca/hcs/wait-times/2023-2024/q1/total-knee-replacement-surgery/": "e68d7ffd1147fb78e8d4c708aac32f49a813737bfb367964efd89527d9795a04",
+        "https://www.gov.nl.ca/hcs/wait-times/2023-2024/q2/cataract-surgery/": "2db92f2c7b24d74b4618164b6b93380cb09ca32d2cf9d985696484c97185ce65",
+        "https://www.gov.nl.ca/hcs/wait-times/2023-2024/q2/total-hip-replacement-surgery/": "1de9e48adaa1965079c1a563e381d0413605c3b2315e5b292917f2a062d60a0a",
+        "https://www.gov.nl.ca/hcs/wait-times/2023-2024/q2/total-knee-replacement-surgery/": "1537ae6b728ed496617a60c2574ca034ed720d039e7f26c3c18ebaa533160ad3",
+        "https://www.gov.nl.ca/hcs/wait-times/2024-2025/q1/cataract-surgery/": "31050a071c88d09d767fa1dde00eb91d46e3736f9da4f01716b96542c34addae",
+        "https://www.gov.nl.ca/hcs/wait-times/2024-2025/q1/total-hip-replacement-surgery/": "dc1f7d97e9d69c0905a653849f8296c45f1fa71e634aca5560b31747d836b5e3",
+        "https://www.gov.nl.ca/hcs/wait-times/2024-2025/q1/total-knee-replacement-surgery/": "dd5d459b2bf5e9fa47c96e262414d259a6c00316cd769073fe68c50f6ce4d427"
+      },
+      "sha256": "4213172ddc262165f5d6c89da0a67b28462cc881fe08bd3620e6bafbd7f3e19c"
     }
   ]
 }
