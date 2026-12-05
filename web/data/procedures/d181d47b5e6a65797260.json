@@ -1,3 +1,3 @@
 [
-{"province":"NB","procedure":"Hip Replacement","region":"Total","facility":"All Facilities","period":"Jul–Sep 2026","order":20263,"unit":"days","median":152,"p90":338,"completed":null,"waiting":null,"consult_median":null,"consult_p90":null,"source_id":"nb","report":"https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=18&tab=0","retrieved_at":"2026-12-04T15:07:51.921034+00:00"}
+{"province":"NB","procedure":"Hip Replacement","region":"Total","facility":"All Facilities","period":"Jul–Sep 2026","order":20263,"unit":"days","median":152,"p90":338,"completed":null,"waiting":null,"consult_median":null,"consult_p90":null,"source_id":"nb","report":"https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=18&tab=0","retrieved_at":"2026-12-05T13:28:08.762945+00:00"}
 ]
