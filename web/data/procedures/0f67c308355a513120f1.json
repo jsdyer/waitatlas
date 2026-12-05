@@ -1,3 +1,3 @@
 [
-{"province":"NB","procedure":"Knee Replacement","region":"Total","facility":"All Facilities","period":"Jul–Sep 2026","order":20263,"unit":"days","median":159,"p90":348,"completed":null,"waiting":null,"consult_median":null,"consult_p90":null,"source_id":"nb","report":"https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=21&tab=0","retrieved_at":"2026-12-05T13:28:08.762945+00:00"}
+{"province":"NB","procedure":"Knee Replacement","region":"Total","facility":"All Facilities","period":"Jul–Sep 2026","order":20263,"unit":"days","median":159,"p90":348,"completed":null,"waiting":null,"consult_median":null,"consult_p90":null,"source_id":"nb","report":"https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx?gp=21&tab=0","retrieved_at":"2026-12-05T19:21:06.239324+00:00"}
 ]
