@@ -91,3 +91,23 @@ class IndependentCheckTests(unittest.TestCase):
             self.assertEqual(source['warning'],'runner failed')
             with self.assertRaises(ValueError):receipt(b'other',source,[['period',1]],'now')
             with self.assertRaises(ValueError):receipt(b'file',source,[['period',2]],'now')
+
+    def test_full_retry_requires_direct_unchanged_collection_and_keeps_other_dates(self):
+        from verify_quebec import refresh_unchanged
+        qc=dict(id='qc',url='ministry',sha256='saved',retained=True)
+        other=dict(id='bc',checked_at='earlier',retained=True)
+        doc=dict(checked_at='overall',sources=[qc,other],retained_sources=['qc','bc'])
+        matrix=[['period',1]]
+        fresh=dict(qc,retained=False)
+        with patch('verify_quebec.collect_quebec') as collect:
+            for source, rows in [(qc,matrix),(dict(fresh,mirror=True),matrix),
+                                 (dict(fresh,sha256='new'),matrix),(fresh,[['period',2]])]:
+                collect.return_value=(source,rows)
+                with self.assertRaises(ValueError):refresh_unchanged({'status':doc},matrix)
+                self.assertEqual(doc['sources'],[qc,other])
+            collect.return_value=(fresh,matrix)
+            refresh_unchanged({'status':doc},matrix)
+        self.assertEqual(doc['checked_at'],'overall')
+        self.assertEqual(doc['retained_sources'],['bc'])
+        self.assertEqual(doc['sources'][1],other)
+        self.assertEqual(doc['sources'][0]['collection_method'],'independent_full_refresh')
