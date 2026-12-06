@@ -4,7 +4,7 @@ from html import escape as h
 from urllib.parse import urlencode
 
 def slug(text):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',text).encode('ascii','ignore').decode().lower()).strip('-')
-def value(n,unit):return f'{n:,} people' if unit=='people' else 'Not published / suppressed'if n is None else f'{n:g} {unit}'
+def value(n,unit):return 'Not published / suppressed' if n is None else f'{n:,} people' if unit=='people' else f'{n:g} {unit}'
 def source_html(s):
     licence=h(s['licence'])
     if s.get('licence_url'):
@@ -33,9 +33,9 @@ def card(row):
         heading={'AB':'Alberta','ON':'Ontario','SK':'Saskatchewan'}[row['province']] if scope=='Total' else scope
         scope='Historical waiting list' if row['province']=='ON' else 'Province-wide' if scope=='Total' else 'Hospital area'
     if row.get('waiting') is not None:
-        waits+='<p>Waiting at period end · '+str(int(row['waiting']))+'</p>'
+        waits+='<p>Waiting at period end · '+f"{int(row['waiting']):,}"+'</p>'
     if row.get('completed') is not None:
-        waits+='<p>Completed cases · '+str(int(row['completed']))+'</p>'
+        waits+='<p>Completed cases · '+f"{int(row['completed']):,}"+'</p>'
     if row.get('report'):
         label={'NB':'Latest hospital breakdown','AB':'Provincial annual report (PDF)','SK':'Provincial chart','ON':'Historical source table'}.get(row['province'],'Official quarterly report')
         waits+='<a href="'+h(row['report'])+'">'+label+'</a>'
@@ -50,6 +50,35 @@ def history_table(timeline,province):
         values=''.join('<td>'+h(value(row[key],row['unit']))+'</td>' for key,label in fields(province))
         body+='<tr><td>'+h(row['period'])+'</td>'+values+'</tr>'
     return '<div class="table-scroll"><table><thead><tr><th>Source period</th>'+headings+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+
+def bc_guide(current, whole):
+    """Compare like-for-like regional medians and link to the matching histories."""
+    summary = ''
+    if len(whole) == 1:
+        row = whole[0]
+        if row['median'] is not None and row['p90'] is not None:
+            summary = (f"Across BC, half of completed scheduled cases waited about {value(row['median'], row['unit'])} "
+                       f"or less. About 90% waited {value(row['p90'], row['unit'])} or less.")
+    regional = [r for r in current if r['facility'] == 'All Facilities' and r['region'] != 'All Health Authorities']
+    facilities = [r for r in current if r['facility'] != 'All Facilities']
+    peak = max([r['median'] or 0 for r in regional] + [1])
+    def history(row):
+        query = urlencode({key: row[key] for key in ('province', 'procedure', 'region', 'facility', 'period')})
+        return '../../?' + h(query) + '#search'
+    parts = ['<section class="bc-comparison"><h2>Compare health authorities</h2>',
+             '<p>Bars show median waits on a common scale from zero. The wait starts when the health authority receives the booking form. Choose a region to see its history.</p>']
+    for r in regional:
+        bar = '' if r['median'] is None else f'<span class="track" aria-hidden="true"><i style="width:{100*r["median"]/peak:.2f}%"></i></span>'
+        parts.append('<a class="region-link" href="'+history(r)+'"><span>'+h(r['region'])+'</span><strong>'+
+                     h(value(r['median'], r['unit']))+'</strong>'+bar+'</a>')
+    if facilities:
+        parts.append('<details><summary>Find a facility and open its history</summary><ul>')
+        for r in facilities:
+            parts.append('<li><a href="'+history(r)+'">'+h(r['facility'])+'</a> · '+h(r['region'])+'</li>')
+        parts.append('</ul></details>')
+    parts.append('<a href="#provincial-history">Jump to provincial history</a></section>')
+    return summary, ''.join(parts)
+
 
 def generate(stage,tool):
     data=json.loads((stage/'data/index.json').read_text());config=json.loads((stage/'config.json').read_text());sources={s['id']:s for s in data['sources']};links=[];urls=['https://coolcode.ca'+tool['url']];initial=''
@@ -68,22 +97,30 @@ def generate(stage,tool):
         if province=='SK':
             title='Saskatchewan surgical waits by '+('month' if 'month' in procedure else 'hospital area')
         explorer='../../?'+urlencode({'province':province,'procedure':procedure})+'#search'
-        history='<h2>Provincial history</h2>'+history_table(timeline,province)
+        history='<h2 id="provincial-history">Provincial history</h2>'+history_table(timeline,province)
         if province=='NL':
             history='<p>The province reports separate zones here. Choose a zone in the explorer to see its history.</p>'
         notice='These records describe past waits. Your appointment can differ. Missing values may be suppressed or unavailable. Provincial, regional and facility results overlap.'
         if province=='ON':
             notice='These historical averages count people waiting. The 2022 figure covers January to September. <a href="https://www.ontariohealth.ca/system/reporting/wait-times">Look up current waits at Ontario Health</a>.'
+        summary, comparison = bc_guide(current, whole) if province == 'BC' else ('', '')
+        description = title+'. '+('Zone results from ' if province=='NL' else 'Published results from ')+current_period+' with reporting dates and official sources.'
+        if province == 'BC':
+            source = sources[current[0]['source_id']]
+            notice += ' <a href="' + h(source['page']) + '">Check the BC source</a>.'
+        if summary:
+            description = title+' · '+current_period+'. '+summary
         body=(
             '<h1>'+h(title)+'</h1><p>Latest period in this capture · '+h(current_period)+'</p>'
-            '<p class="notice">'+notice+'</p>'
+            + ('<p class="intro">'+h(summary)+'</p>' if summary else '')
+            + '<p class="notice">'+notice+'</p>'
             '<div class="actions"><a href="'+h(explorer)+'">Explore locations and periods</a>'
             '<a href="history.csv">Download the captured history</a></div>'
-            '<h2>Latest source results</h2><div class="results">'+''.join(card(r) for r in current)+'</div>'
+            +comparison+'<h2>Latest source results</h2><div class="results">'+''.join(card(r) for r in current)+'</div>'
             +history+'<h2>Source definitions and dates</h2>'
             +''.join(source_html(sources[k]) for k in sorted({r['source_id'] for r in rows}))+related
         )
-        page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Wait Atlas</title><meta name="description" content="'+h(title+'. '+('Zone results from ' if province=='NL' else 'Published results from ')+current_period+' with reporting dates and official sources.',quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Wait Atlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main></body></html>'
+        page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Wait Atlas</title><meta name="description" content="'+h(description,quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Wait Atlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main></body></html>'
         (folder/'index.html').write_text(page);links.append('<li><a href="./procedures/'+route+'/">'+h(title)+'</a> · '+h(current_period)+'</li>');urls.append(url)
         out=io.StringIO();columns=list(rows[0]);writer=csv.DictWriter(out,fieldnames=columns);writer.writeheader()
         for r in rows:writer.writerow({k:("'"+str(v)if re.match(r'^\s*[=+@-]',str(v))else v)for k,v in r.items()})

@@ -60,3 +60,5 @@ No API keys are required. Filters run locally against public CoolCode files; the
 ## Commit identity
 
 Push directly; never substitute a ZIP handoff. Both author and committer must use `911357+jsdyer@users.noreply.github.com`. Keep the authorized GitHub CLI login configured. Automated refresh commits retain GitHub Actions’ noreply identity.
+
+BC procedure guides compare the latest published health authority medians on a shared zero-based scale. Each region and facility opens its own period and location in the explorer. Missing medians have no bar. Province-wide summaries appear only when both percentiles are published.

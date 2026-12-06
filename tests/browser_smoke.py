@@ -22,6 +22,18 @@ def main():
                 with page.expect_download()as download:page.locator('#export').click()
                 assert download.value.suggested_filename.endswith('.csv')
                 page.screenshot(path=str(screenshots/'desktop.png'),full_page=True);page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(screenshots/'mobile.png'),full_page=True);page.set_viewport_size({'width':320,'height':780})
+                guide = f'http://127.0.0.1:{server.server_port}/waitatlas/procedures/bc-cataract-surgery/'
+                page.goto(guide)
+                assert 'half of completed' in page.locator('.intro').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.locator('.region-link').filter(has_text='Fraser').click()
+                page.wait_for_function("document.querySelector('#region').value==='Fraser'")
+                page.goto(guide)
+                page.locator('.bc-comparison summary').click()
+                facility = page.locator('.bc-comparison li a').first
+                name = facility.inner_text()
+                facility.click()
+                page.wait_for_function("name=>document.querySelector('#facility').value===name",arg=name)
                 page.select_option('#province','MB')
                 page.wait_for_function("document.querySelector('#summary').textContent.includes('weeks')")
                 assert page.locator('#kind').is_hidden()
