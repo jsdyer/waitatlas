@@ -62,3 +62,5 @@ No API keys are required. Filters run locally against public CoolCode files; the
 Push directly; never substitute a ZIP handoff. Both author and committer must use `911357+jsdyer@users.noreply.github.com`. Keep the authorized GitHub CLI login configured. Automated refresh commits retain GitHub Actions’ noreply identity.
 
 BC procedure guides compare the latest published health authority medians on a shared zero-based scale. Each region and facility opens its own period and location in the explorer. Missing medians have no bar. Province-wide summaries appear only when both percentiles are published.
+
+Nova Scotia publishes the [full CSV export](https://data.novascotia.ca/api/v3/views/wu5w-qxki/export.csv) through its v3 endpoint. The collector uses the same dataset and column names as earlier editions. Each live download is checked against the [published row count](https://data.novascotia.ca/resource/wu5w-qxki.json?$select=count(*)) before filtering. A mismatch blocks the update.

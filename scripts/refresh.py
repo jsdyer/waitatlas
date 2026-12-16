@@ -6,7 +6,23 @@ from provinces import collect,SPECIALTIES
 import argparse,csv,io,json,hashlib,re,urllib.request,zipfile,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 BC='https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-surgical-wait-times'
-NS='https://data.novascotia.ca/api/views/wu5w-qxki/rows.csv?accessType=DOWNLOAD'
+NS='https://data.novascotia.ca/api/v3/views/wu5w-qxki/export.csv'
+COUNT_URL = "https://data.novascotia.ca/resource/wu5w-qxki.json?$select=count(*)"
+
+
+def expected_rows(raw):
+    entry, = json.loads(raw)
+    n = str(entry["count"])
+    if not n.isascii() or not n.isdecimal() or int(n) <= 0:
+        raise ValueError("Invalid Nova Scotia source count")
+    return int(n)
+
+
+def require_complete(actual, expected):
+    if expected is not None and actual != expected:
+        raise ValueError(f"Nova Scotia CSV incomplete or changed. Expected {expected} rows, received {actual}.")
+
+
 NS_META='https://data.novascotia.ca/api/views/wu5w-qxki.json'
 N='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 
@@ -49,14 +65,25 @@ def bc_rows(rows,source_id):
         result.append(row)
     return result
 
-def ns_rows(rows):
+def ns_rows(rows, expected=None):
+    rows = list(rows)
+    require_complete(len(rows), expected)
+    if any(None in row or None in row.values() for row in rows):
+        raise ValueError("Incomplete wait time row")
     result=[];excluded=0
     for r in rows:
         if not {'Period','Procedure','Facility','Surgery_Median','Surgery_90th','Consult_Median','Consult_90th'}.issubset(r):raise ValueError('NS CSV schema changed')
         match=re.fullmatch(r'(20\d{2})_q([1-4])',r['Period'])
         if not match or r.get('Provider'):excluded+=1;continue
         row={'province':'NS','procedure':r['Procedure'].strip(),'facility':r['Facility'].strip(),'region':r['Zone'].strip(),'period':match[1]+' Q'+match[2],'order':int(match[1])*10+int(match[2]),'unit':'days','source_id':'ns','waiting':None,'completed':None,'waiting_raw':'','completed_raw':''}
-        for key,column in [('median','Surgery_Median'),('p90','Surgery_90th'),('consult_median','Consult_Median'),('consult_p90','Consult_90th')]:row[key]=number(r[column]);row[key+'_raw']=r[column]
+        for key,column in [('median','Surgery_Median'),('p90','Surgery_90th'),('consult_median','Consult_Median'),('consult_p90','Consult_90th')]:
+            raw = r[column]
+            # The v3 full CSV formats thousands, e.g. "1,241". Preserve the
+            # previous numeric representation and leave suppression codes alone.
+            if re.fullmatch(r'[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?', raw.strip()):
+                raw = raw.replace(',', '')
+            row[key] = number(raw)
+            row[key+'_raw'] = raw
         result.append(row)
     return result,excluded
 
@@ -72,7 +99,8 @@ def main(cache=None):
         rows=bc_rows(xlsx(raw),source_id)
         if len(rows)<1000:raise ValueError('BC capture unexpectedly small')
         records.extend(rows);sources.append({'id':source_id,'title':r['name'],'url':r['url'],'page':'https://catalogue.data.gov.bc.ca/dataset/bc-surgical-wait-times','resource_updated':r.get('last_modified'),'retrieved_at':now,'sha256':hashlib.sha256(raw).hexdigest(),'licence':'Open Government Licence – British Columbia','rows':len(rows),'definition':'Weeks from the health authority receiving the booking form to scheduled surgery; unscheduled surgery excluded. Volumes below five and corresponding waits are suppressed. Fiscal quarters begin in April.'})
-    raw=(cache/'ns-waits.csv').read_bytes()if cache else fetch(NS);meta=json.loads((cache/'ns-waits-meta').read_bytes()if cache else fetch(NS_META));rows,excluded=ns_rows(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
+    expected = None if cache else expected_rows(fetch(COUNT_URL))
+    raw=(cache/'ns-waits.csv').read_bytes()if cache else fetch(NS);meta=json.loads((cache/'ns-waits-meta').read_bytes()if cache else fetch(NS_META));rows,excluded=ns_rows(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline=''), strict=True), expected)
     if len(rows)<100:raise ValueError('NS capture unexpectedly small')
     records.extend(rows);sources.append({'id':'ns','title':'Nova Scotia Surgical Wait Times','url':NS,'page':'https://data.novascotia.ca/Health-and-Wellness/Surgical-Wait-Times/wu5w-qxki','resource_updated':datetime.fromtimestamp(meta['rowsUpdatedAt'],timezone.utc).isoformat(),'retrieved_at':now,'sha256':hashlib.sha256(raw).hexdigest(),'licence':'Open Government Licence – Nova Scotia','rows':len(rows),'coverage':meta['metadata']['custom_fields']['Detailed Metadata'].get('Time Period Coverage'),'excluded_rolling_or_provider_rows':excluded,'definition':'Days from decision to surgery, excluding emergencies and patient-unavailable days. Consult waits are a separate referral-to-consult measure for patients who needed surgery. Rolling/provider rows are excluded from this dated facility trend explorer.'})
     out=ROOT/'web/data'
