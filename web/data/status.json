@@ -1,9 +1,7 @@
 {
   "schema": 2,
   "retained_sources": [
-    "qc",
-    "nb",
-    "ab"
+    "nb"
   ],
   "checked_at": "2026-12-16T22:45:53.973601+00:00",
   "record_count": 226488,
@@ -113,16 +111,16 @@
       "title": "Québec · Ministère de la Santé et des Services sociaux, SIMASS",
       "page": "https://www.donneesquebec.ca/recherche/dataset/chirurgies-portrait-de-la-liste-d-attente",
       "url": "https://www.msss.gouv.qc.ca/professionnels/statistiques/documents/chirurgie/Chirurgie_ListeAttente.csv",
-      "retrieved_at": "2026-12-06T00:59:23.509640+00:00",
+      "retrieved_at": "2026-12-16T22:50:10.885844+00:00",
       "sha256": "1cd914e1187d228e626a295fd5905ccd1751bf3f21c91786f1e11e73e2be26a9",
       "rows": 15411,
       "licence": "Chirurgies – Portrait de la liste d’attente. CC BY 4.0. CoolCode translated labels and regrouped published counts.",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "definition": "Each fiscal period shows the operating room queue at period end. Waiting starts at the decision to operate. Québec has 13 periods per fiscal year. The same case may appear in several periods. Cardiac and vascular coverage is partial. Other procedures include non-surgical procedures under general anaesthesia.",
-      "checked_at": "2026-12-06T00:59:23.509640+00:00",
-      "attempted_at": "2026-12-16T22:45:53.973601+00:00",
-      "retained": true,
-      "warning": "The Québec ministry download returned HTTP 403. The provincial mirror omits previously published data and ends at 2026/27 P04. Showing the saved Québec edition through 2026/27 P08, retrieved 2026-12-06.",
+      "checked_at": "2026-12-16T22:50:10.885844+00:00",
+      "attempted_at": "2026-12-16T22:50:10.885844+00:00",
+      "retained": false,
+      "warning": null,
       "collection_method": "independent_full_refresh"
     },
     {
@@ -188,16 +186,17 @@
       "definition": "Fiscal years start in April. The clock runs from ready to treat until surgery. The priority procedure table reports weeks. Cancer categories use days and cover adults at adult facilities. Breast includes reconstruction. Cancer volumes can include cases without valid wait dates.",
       "id": "ab",
       "rows": 40,
-      "retrieved_at": "2026-12-05T19:21:06.239324+00:00",
-      "checked_at": "2026-12-05T19:21:06.239324+00:00",
-      "attempted_at": "2026-12-16T22:45:53.973601+00:00",
-      "retained": true,
-      "warning": "The 2026-12-16 check could not verify a complete update. Showing the last verified capture from 2026-12-05.",
+      "retrieved_at": "2026-12-16T22:50:06.987260+00:00",
+      "checked_at": "2026-12-16T22:50:06.987260+00:00",
+      "attempted_at": "2026-12-16T22:50:06.987260+00:00",
+      "retained": false,
+      "warning": null,
       "report_hashes": {
         "https://open.alberta.ca/api/3/action/package_show?id=3111-0797": "212042e47d9720e504b3bf157f6628898fd75b66fa1ec7f2c11045de9c23f149",
         "https://open.alberta.ca/dataset/8aafb2db-fbcc-4bc5-8647-3b7b59b4cdd6/resource/2f2dc8c9-f67e-4da9-9d7c-c37d5ab3f31e/download/hshs-annual-report-2025-2026.pdf": "9a29511f254a6fe747cb99523d00939adc28817e8ef2937699b1e4af7b1b18fa"
       },
-      "sha256": "72b1a12c799599986dc0cbc0c31f0d4194881b551ba282a40be099c314902d57"
+      "sha256": "72b1a12c799599986dc0cbc0c31f0d4194881b551ba282a40be099c314902d57",
+      "collection_method": "independent_full_refresh"
     },
     {
       "title": "Saskatchewan Surgical Registry",
