@@ -103,6 +103,12 @@ function render() {
       card.append(el('br'),current);
     }
   }
+  const register = el('a', 'Check physician registration in '+config.provinces[province]+' →');
+  register.href = 'https://coolcode.ca/doctorcompass/#'+new URLSearchParams({region:province,goal:'check'});
+  register.referrerPolicy = 'no-referrer';
+  const next = el('p');
+  next.append(register);
+  card.append(next);
   $('summary').replaceChildren(card);
   const table = el('table'), head = table.createTHead().insertRow();
   for (const label of ['Source period',...fields.map(f=>f[1])]) head.append(el('th',label));

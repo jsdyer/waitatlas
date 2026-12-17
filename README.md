@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 In Alberta, compare five fiscal years of hip surgery waits. Saskatchewan has monthly provincial trends and quarterly hospital areas. Ontario shows historical average queue sizes by service, with a link to current waits. Try cataract surgery in Manitoba and change hospitals to see monthly median waits in weeks. In Québec, select Montréal and a specialty to see how many cases were still waiting after a year. New Brunswick shows province-wide waits with a link to hospital results. Newfoundland and Labrador has historical zone reports, including first-eye cataract surgery. BC publishes quarterly results. Nova Scotia separates consult and surgery waits. Export the selected history or copy a link to a specific period. Sources use different measures and cannot predict an appointment.
+Select Nova Scotia and open Check physician registration under the result. Doctor Compass opens the provincial register guide. Only the province and the registration tab carry over. The procedure, facility, region and period stay in Wait Atlas.
 <!-- /coolcode:guide -->
 
 ## Sources and scope

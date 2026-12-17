@@ -16,8 +16,12 @@ def main():
                 browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('**/assets/tool-metrics.js',lambda r:r.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/waitatlas/');page.wait_for_function("document.querySelector('#message').textContent.includes('published period')")
                 assert page.locator('#region').input_value()=='All Health Authorities';assert page.locator('#summary article').count()==1;assert 'weeks' in page.locator('#summary').inner_text();assert page.locator('#kind').is_disabled()
+                physician = page.locator('#summary a[href*="/doctorcompass/"]')
+                assert physician.get_attribute('href')=='https://coolcode.ca/doctorcompass/#region=BC&goal=check'
+                assert physician.get_attribute('referrerpolicy')=='no-referrer'
                 page.locator('#province').select_option('NS');page.wait_for_function("document.querySelector('#province').value==='NS' && !document.querySelector('#kind').disabled")
                 assert page.locator('#region').input_value()=='Total';assert 'days' in page.locator('#summary').inner_text();page.locator('#kind').select_option('consult');assert 'Referral to surgical consult' in page.locator('#summary').inner_text()
+                assert physician.get_attribute('href')=='https://coolcode.ca/doctorcompass/#region=NS&goal=check'
                 page.reload();page.wait_for_function("document.querySelector('#message').textContent.includes('published period')");assert page.locator('#kind').input_value()=='consult'
                 with page.expect_download()as download:page.locator('#export').click()
                 assert download.value.suggested_filename.endswith('.csv')
