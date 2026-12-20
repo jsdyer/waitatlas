@@ -33,6 +33,7 @@ async function load(params={}) {
   const generation = ++token;
   const province = $('province').value, queue = province === 'QC';
   const entry = index.procedures.find(p => p.province === province && p.procedure === $('procedure').value);
+  $('period-controls').hidden = true;
   $('message').textContent = 'Loading the published history…';
   $('share-status').textContent = '';
   $('procedure-label').textContent = queue ? 'Specialty' : province === 'ON' ? 'Surgical service' : province === 'SK' ? 'Report' : 'Procedure';
@@ -86,11 +87,39 @@ function render() {
   const provincial = ['AB','NB','ON','SK'].includes(province) && region === 'Total';
   const where = provincial ? config.provinces[province] : ['QC','NL','SK'].includes(province) ? region : facility;
   const scope = archive ? 'Historical waiting list' : queue ? 'Cases still waiting' : province === 'NL' ? 'Historical zone report' : provincial ? 'Province-wide' : province === 'SK' ? 'Hospital area' : region;
-  card.append(el('h2',where),el('p',scope+' · '+period));
-  if (!queue && !archive) card.append(el('p',kind === 'consult' ? 'Referral to surgical consult' : 'Surgery wait'));
-  for (const [key,label] of fields) card.append(el('p',label+' · '+display(row,key)));
-  if (row.completed != null) card.append(el('p','Completed cases · '+row.completed.toLocaleString()));
-  if (row.waiting != null) card.append(el('p','Waiting at period end · '+row.waiting.toLocaleString()));
+  const wholeProvince=facility==='All Facilities' && region==='All Health Authorities';
+  const heading=el('h2',wholeProvince ? config.provinces[province] : where);
+  const context=(wholeProvince ? where+' · ' : '')+scope;
+  const measurement = archive || queue ? scope : kind === 'consult' ? 'Referral to surgical consult' : 'Surgery wait';
+  const category=el('p',measurement);
+  category.className='eyebrow';
+  card.append(category,heading,el('p',archive || queue ? period : context+' · '+period));
+  const figures=el('div');
+  figures.className='figures';
+  for (const [key,label] of fields) {
+    const metric=el('div');
+    const value=el('strong',display(row,key));
+    if(values(row)[key]==null) value.className='unavailable';
+    metric.append(el('span',label),value);
+    figures.append(metric);
+  }
+  card.append(figures);
+  if (row.completed != null || row.waiting != null) {
+    const counts=el('p');
+    counts.className='counts';
+    if(row.completed!=null) counts.append(el('span','Completed cases · '+row.completed.toLocaleString()));
+    if(row.waiting!=null) counts.append(el('span','Waiting at period end · '+row.waiting.toLocaleString()));
+    card.append(counts);
+  }
+  for (const field of document.querySelectorAll('.filters select')) {
+    field.title=field.selectedOptions[0]?.textContent||'';
+  }
+  // The select is newest first, including non-consecutive reporting periods.
+  const picker=$('period');
+  $('period-controls').hidden=picker.options.length<2;
+  $('selected-period').textContent=period;
+  $('earlier').disabled=picker.selectedIndex===picker.options.length-1;
+  $('later').disabled=picker.selectedIndex===0;
   if (row.report) {
     const labels = {AB:'Read the provincial annual report (PDF)', NB:'See the latest hospital breakdown in New Brunswick',
       SK:'Open the provincial chart', ON:'Read the historical table', NL:'Read this quarter’s provincial report'};
@@ -129,7 +158,21 @@ function render() {
     const line = el('div'), bars = el('div');
     line.className = 'chart-row';
     bars.className = 'bars';
-    line.append(el('span',r.period),bars);
+    const pick=el('button',r.period);
+    pick.type='button';
+    pick.setAttribute('aria-controls','report');
+    pick.setAttribute('aria-label','View report for '+r.period);
+    if(r.period===period) {
+      pick.setAttribute('aria-current','true');
+      line.classList.add('chosen');
+    }
+    pick.onclick=()=>{
+      picker.value=r.period;
+      render();
+      $('report').focus({preventScroll:true});
+      $('report').scrollIntoView({block:'start'});
+    };
+    line.append(pick,bars);
     for (const [key,label] of fields) {
       const v = values(r)[key], bar = el('div',label+' · '+display(r,key));
       bar.className = key;
@@ -169,6 +212,16 @@ try {
   $('region').onchange = () => { facilities(); periods(); };
   $('facility').onchange = () => periods();
   for (const id of ['period','kind']) $(id).onchange = render;
+  for (const [id,step] of [['earlier',1],['later',-1]]) {
+    $(id).onclick=()=>{
+      const picker=$('period');
+      const pos=picker.selectedIndex+step;
+      if(pos<0||pos>=picker.options.length) return;
+      picker.selectedIndex=pos;
+      render();
+      if($(id).disabled) $(step===1?'later':'earlier').focus({preventScroll:true});
+    };
+  }
   $('export').onclick = () => {
     const url = URL.createObjectURL(new Blob(['\ufeff'+csv(trend(),$('kind').value)],{type:'text/csv;charset=utf-8'}));
     const a = el('a'); a.href=url; a.download='waitatlas-published-history.csv'; a.click();

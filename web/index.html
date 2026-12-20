@@ -5,30 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Surgical Wait Times by Procedure and Province · CoolCode</title>
 <meta name="description" content="{{DESCRIPTION}}">
-<link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs">
+<link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs?v=periods">
 </script>
 </head>
 <body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#search">Skip to search</a>
 <header>
 <a class="brand" href="https://coolcode.ca/">CoolCode / Health records</a>
+<nav aria-label="Wait Atlas">
+<a href="#examples">Examples</a>
+<a href="#guides">Guides</a>
 <a href="#sources">Sources and definitions</a>
+</nav>
 </header>
 <main>
+<div class="mast">
 <p class="eyebrow">Published surgical waits</p>
-<h1>{{TITLE}}</h1>{{COMMITMENTS}}<p class="intro">Explore published surgery waits across seven provinces. Québec shows cases still waiting. Ontario has historical waiting list sizes by surgical service.</p>
-<p class="notice">These records describe past patients. Your own wait depends on your care team and circumstances. Provinces measure different things.</p>
-<nav class="examples" aria-label="Try a published example">Try
-<a href="?province=AB&amp;procedure=Hip+Replacement#search">Alberta hips</a>
-<a href="?province=SK&amp;procedure=All+surgeries+by+quarter+and+hospital+area&amp;region=Regina#search">Regina surgeries</a>
-<a href="?province=ON&amp;procedure=Orthopaedic+Surgery#search">Ontario queue archive</a>
-<a href="?province=BC&amp;procedure=Cataract+Surgery#search">BC cataracts</a>
-<a href="?province=MB&amp;procedure=Hip+Replacement#search">Manitoba hips</a>
-<a href="?province=NB&amp;procedure=Hip+Replacement#search">New Brunswick hips</a>
-<a href="?province=NL&amp;procedure=Cataract+Surgery+%28first+eye%29#search">NL cataract archive</a>
-<a href="?province=NS&amp;procedure=Knee+Replacement&amp;kind=consult#search">Nova Scotia knee consults</a>
-<a href="?province=QC&amp;procedure=Orthopaedic+surgery&amp;region=Montr%C3%A9al+%28RSS06%29#search">Montréal orthopaedics</a>
-</nav>
+<h1><span aria-hidden="true"></span>{{TITLE}}</h1>
+<p class="intro">Explore published surgery waits across seven provinces. Québec shows cases still waiting. Ontario has historical waiting list sizes by surgical service.</p>
+</div>
+<p class="notice context">These records describe past patients. Your own wait depends on your care team and circumstances. Provinces measure different things.</p>
+<div class="desk">
 <section class="search-panel" id="search">
+<div class="filter-heading">
+<h2>Find a report</h2><a href="#report">View results ↓</a>
+</div>
 <div class="filters">
 <label>Province<select id="province">
 </select>
@@ -57,21 +58,47 @@
 </div>
 <div class="actions">
 <a href="#elsewhere">Other provinces</a>
+<a href="#periods">Published periods ↓</a>
+</div>
+</section>
+<div id="report" tabindex="-1">
+<div id="period-controls" hidden>
+<button type="button" id="earlier" aria-label="Earlier reporting period">← Earlier</button>
+<strong id="selected-period" aria-live="polite" aria-atomic="true"></strong>
+<button type="button" id="later" aria-label="Later reporting period">Later →</button>
+</div>
+<div id="message" role="status">Loading the published example…</div>
+<div id="summary" class="results">
+<!-- initial-result -->
+</div>
+<p id="definition"></p>
+<p id="source-date" class="source-date"></p>
+<div class="actions">
 <button disabled id="export">Export history as CSV</button>
 <button disabled id="share">Copy selection link</button>
 <span id="share-status" role="status">
 </span>
 </div>
-</section>
-<div id="message" role="status">Loading the published example…</div>
-<div id="summary" class="results">
-<!-- initial-result -->
 </div>
-<p id="definition">
-</p>
-<p id="source-date" class="source-date">
-</p>
-<section>
+</div>
+<div class="resources" id="examples">
+<div>
+<h2>Explore by province</h2>
+<nav class="examples" aria-label="Try a published example">
+<a href="?province=AB&amp;procedure=Hip+Replacement#search">Alberta hips</a>
+<a href="?province=SK&amp;procedure=All+surgeries+by+quarter+and+hospital+area&amp;region=Regina#search">Regina surgeries</a>
+<a href="?province=ON&amp;procedure=Orthopaedic+Surgery#search">Ontario queue archive</a>
+<a href="?province=BC&amp;procedure=Cataract+Surgery#search">BC cataracts</a>
+<a href="?province=MB&amp;procedure=Hip+Replacement#search">Manitoba hips</a>
+<a href="?province=NB&amp;procedure=Hip+Replacement#search">New Brunswick hips</a>
+<a href="?province=NL&amp;procedure=Cataract+Surgery+%28first+eye%29#search">NL cataract archive</a>
+<a href="?province=NS&amp;procedure=Knee+Replacement&amp;kind=consult#search">Nova Scotia knee consults</a>
+<a href="?province=QC&amp;procedure=Orthopaedic+surgery&amp;region=Montr%C3%A9al+%28RSS06%29#search">Montréal orthopaedics</a>
+</nav>
+</div>
+<div class="about">{{COMMITMENTS}}</div>
+</div>
+<section id="periods" tabindex="-1">
 <h2>Published periods</h2>
 <p id="chart-note">
 </p>
@@ -79,11 +106,11 @@
 </div>
 <details>
 <summary>All available periods</summary>
-<div id="history" class="table-scroll">
+<div id="history" class="table-scroll" tabindex="0" role="region" aria-label="All reporting periods">
 </div>
 </details>
 </section>
-<section>
+<section id="guides">
 <h2>Procedure guides with published results</h2>
 <!-- common-use-links -->
 <!-- guide-links -->

@@ -16,6 +16,28 @@ def main():
                 browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('**/assets/tool-metrics.js',lambda r:r.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/waitatlas/');page.wait_for_function("document.querySelector('#message').textContent.includes('published period')")
                 assert page.locator('#region').input_value()=='All Health Authorities';assert page.locator('#summary article').count()==1;assert 'weeks' in page.locator('#summary').inner_text();assert page.locator('#kind').is_disabled()
+                # The period controls follow published options, including nonconsecutive dates.
+                published=page.locator('#period option').evaluate_all('items=>items.map(o=>o.value)')
+                assert len(published)>1 and page.locator('#later').is_disabled()
+                original=page.url
+                page.locator('#earlier').click()
+                assert page.locator('#period').input_value()==published[1]
+                assert page.locator('#selected-period').inner_text()==published[1]
+                assert page.locator('#chart button[aria-current]').inner_text()==published[1]
+                assert original!=page.url
+                page.locator('#later').click()
+                assert page.url==original
+                page.locator('#chart button').first.click()
+                assert page.locator('#period').input_value()==published[min(15,len(published)-1)]
+                assert page.locator('#report:focus').count()==1
+                page.locator('#chart button').last.click()
+                assert page.url==original
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.locator('#province').bounding_box()['y'] < 680
+                page.locator('.filter-heading a').click()
+                assert page.url.endswith('#report')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.set_viewport_size({'width':1280,'height':900})
                 physician = page.locator('#summary a[href*="/doctorcompass/"]')
                 assert physician.get_attribute('href')=='https://coolcode.ca/doctorcompass/#region=BC&goal=check'
                 assert physician.get_attribute('referrerpolicy')=='no-referrer'
