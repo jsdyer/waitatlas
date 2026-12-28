@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -35,6 +36,28 @@ class AtlanticTests(unittest.TestCase):
             self.assertEqual(rows, second[1])
         with self.assertRaises(ValueError):
             check('', 'first')
+
+    @patch.dict(atlantic.NB_PROCEDURES, {555: ('New surgery', 'New Surgery')}, clear=True)
+    @patch('atlantic.time.sleep')
+    def test_one_timeout_retry_for_nb_preserves_editions(self, sleep):
+        gateway = HTTPError(atlantic.NB, 522, 'Timed out', {}, None)
+        get = Mock(side_effect=[gateway, NB.encode()])
+        prior = atlantic.capture('nb', get, 'first')
+        sleep.assert_called_once_with(10)
+        self.assertFalse(prior[0]['retained'])
+        self.assertEqual(get.call_args_list[0], get.call_args_list[1])
+        with patch.dict(atlantic.NB_PROCEDURES, {556: ('Other surgery','Other') }):
+            get = Mock(side_effect=[TimeoutError(), NB.encode(), URLError(TimeoutError())])
+            source, rows = atlantic.capture('nb', get, 'next', prior)
+            self.assertEqual(get.call_count, 3)
+            self.assertTrue(source['retained'])
+            self.assertEqual(source['retrieved_at'], 'first')
+            self.assertEqual(rows, prior[1])
+        for status, headers in ((403, {}), (429, {}), (503, {'Retry-After': '60'})):
+            get = Mock(side_effect=HTTPError(atlantic.NB, status, 'Unavailable', headers, None))
+            self.assertTrue(atlantic.capture('nb', get, 'later', prior)[0]['retained'])
+            self.assertEqual(get.call_count, 1)
+        self.assertEqual(sleep.call_count, 2)
 
     def test_archive_has_dates_and_zone_specific_waits(self):
         data = ROOT/'web/data'

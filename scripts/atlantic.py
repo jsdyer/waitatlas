@@ -2,6 +2,8 @@
 from html import unescape
 import hashlib
 import re
+import time
+from urllib.error import HTTPError, URLError
 
 NB = 'https://www1.gnb.ca/0217/surgicalwaittimes/Reports/Index-e.aspx'
 NL = 'https://www.gov.nl.ca/hcs/wait-times/'
@@ -124,8 +126,26 @@ def newfoundland(read):
 def capture(code, get, now, prior=None):
     """Publish a complete province or retain its last verified capture."""
     digests = {}
+    # A single gateway timeout previously cost a whole monthly edition.
+    # Share one retry across the province, never retry an access refusal.
+    retried = False
     def read(url, key):
-        raw = get(url, key)
+        nonlocal retried
+        try:
+            raw = get(url, key)
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
+            if code != 'nb' or retried:
+                raise
+            if isinstance(error, HTTPError):
+                if (error.code not in (408, 502, 503, 504, 522, 524)
+                        or (error.headers and error.headers.get('Retry-After') is not None)):
+                    raise
+            elif not isinstance(getattr(error, 'reason', error), (TimeoutError, ConnectionError)):
+                raise
+            retried = True
+            print('New Brunswick report temporarily unavailable. Retrying the same report once.')
+            time.sleep(10)
+            raw = get(url, key)
         digests[url] = hashlib.sha256(raw).hexdigest()
         return raw.decode('utf-8-sig')
 
