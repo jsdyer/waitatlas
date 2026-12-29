@@ -65,3 +65,11 @@ Push directly; never substitute a ZIP handoff. Both author and committer must us
 BC procedure guides compare the latest published health authority medians on a shared zero-based scale. Each region and facility opens its own period and location in the explorer. Missing medians have no bar. Province-wide summaries appear only when both percentiles are published.
 
 Nova Scotia publishes the [full CSV export](https://data.novascotia.ca/api/v3/views/wu5w-qxki/export.csv) through its v3 endpoint. The collector uses the same dataset and column names as earlier editions. Each live download is checked against the [published row count](https://data.novascotia.ca/resource/wu5w-qxki.json?$select=count(*)) before filtering. A mismatch blocks the update.
+
+### Independent Québec recovery
+
+The optional CoolCode source collector checks the official catalogue, CC BY licence and ministry CSV when the monthly import retained Québec. It accepts the ministry's own HTTPS redirect to the same CSV on its bare domain. It sends only the file digest, a digest covering every parsed queue row and specialty, and the last period. A different edition, older mirror or failed download cannot advance the date.
+
+On a fresh watchdog App dispatch, `vps-recovery.yml` compares both digests with the current retained edition. Only a complete match can clear the Québec warning. The all-province check, other provincial results and published row files stay unchanged. Review a changed file with the regular full collector. This backup does not cover New Brunswick.
+
+Before enabling or changing the adapter, run the offline test and build commands above. Pin `scripts/provinces.py` and `scripts/vps_recovery.py` in the [collector manifest](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/source-recovery/README.md) and upgrade the secondary collector. The receiver tests and builds before committing the two JSON summaries and publishing Pages. Verify the source timestamp and retention flags in `data/status.json`.
